@@ -2,9 +2,10 @@
 
 **A Takagi Scaling Law and Same-Word Replay Audit for Quantum-Random Language Model Sampling**
 
-**Author:** Xi Zhao (Independent Researcher · `zx4612@mail.ustc.edu.cn`)
+**Author:** [Xi Zhao](https://www.alphaxiv.org/@xi-zhao-3) (Independent Researcher · `zx4612@mail.ustc.edu.cn`)
 
-- **Paper (12-page English PDF):** [`paper/main.pdf`](paper/main.pdf) ([LaTeX source](paper/main.tex))
+- **alphaXiv Preprint:** [alphaXiv:2612.takagi-scaling-quantum-random-sampling](https://www.alphaxiv.org/abs/2612.takagi-scaling-quantum-random-sampling) ([PDF](https://www.alphaxiv.org/pdf/2612.takagi-scaling-quantum-random-sampling))
+- **Paper Copy (12-page English PDF):** [`paper/main.pdf`](paper/main.pdf) ([LaTeX source](paper/main.tex))
 - **Self-contained offline replay archive:** [`paper/qrng-replay.zip`](paper/qrng-replay.zip) ([instructions](paper/replay-readme.md))
 
 ---
@@ -71,7 +72,7 @@ python3 -B code/revision_checks.py --model model/qwen2.5-0.5b-instruct
   title={Biased Superconducting Bits Meet Decoder Preprocessing: A Takagi Scaling Law and Same-Word Replay Audit for Quantum-Random Language Model Sampling},
   author={Xi Zhao},
   year={2026},
-  howpublished={alphaXiv / GitHub},
-  url={https://github.com/xi-zhao/qrng-llm}
+  howpublished={alphaXiv:2612.takagi-scaling-quantum-random-sampling},
+  url={https://www.alphaxiv.org/abs/2612.takagi-scaling-quantum-random-sampling}
 }
 ```
