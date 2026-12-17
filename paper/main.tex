@@ -1,0 +1,413 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[margin=0.75in,footskip=0.38in]{geometry}
+\usepackage{fontspec}
+\setmainfont{texgyretermes-regular.otf}[
+  BoldFont=texgyretermes-bold.otf,
+  ItalicFont=texgyretermes-italic.otf,
+  BoldItalicFont=texgyretermes-bolditalic.otf]
+\setsansfont{texgyreheros-regular.otf}[
+  BoldFont=texgyreheros-bold.otf,
+  ItalicFont=texgyreheros-italic.otf]
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx,booktabs,array,caption,titlesec,placeins,xcolor}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=slate,citecolor=jade,urlcolor=slate,unicode]{hyperref}
+
+\definecolor{slate}{HTML}{1E4E79}
+\definecolor{jade}{HTML}{216E55}
+\definecolor{rulegray}{HTML}{333333}
+
+\hypersetup{
+  pdftitle={Biased Superconducting Bits Meet Decoder Preprocessing: A Takagi Scaling Law and Same-Word Replay Audit for Quantum-Random Language Model Sampling},
+  pdfauthor={Xi Zhao},
+  pdfsubject={Quantum random number generation, language model nucleus sampling, Takagi function, decoder replay}
+}
+
+\linespread{1.08}
+\setlength{\parindent}{1.35em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\setcounter{topnumber}{3}
+\renewcommand{\floatpagefraction}{0.82}
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.75}
+\renewcommand{\textfraction}{0.10}
+\setlength{\textfloatsep}{12pt plus 3pt minus 2pt}
+\setlength{\floatsep}{10pt plus 2pt minus 2pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+\renewcommand{\arraystretch}{1.10}
+
+\captionsetup{font=small,labelfont=bf,labelsep=period,justification=justified,singlelinecheck=false,skip=5pt}
+\titleformat{\section}{\large\bfseries\sffamily}{\thesection}{0.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries\sffamily}{\thesubsection}{0.65em}{}
+\setcounter{secnumdepth}{2}
+\titlespacing*{\section}{0pt}{1.35ex plus .35ex}{.65ex}
+\titlespacing*{\subsection}{0pt}{1.0ex plus .25ex}{.45ex}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\pp}{\,\text{pp}}
+
+\title{\vspace{-2.0em}\rule{\linewidth}{1.4pt}\\[0.55em]
+\textbf{\Large\sffamily Biased Superconducting Bits Meet Decoder Preprocessing:\\[0.15em]
+A Takagi Scaling Law and Same-Word Replay Audit for\\Quantum-Random Language Model Sampling}\\[0.38em]
+\rule{\linewidth}{0.7pt}}
+
+\author{
+  \textbf{Xi Zhao} \\
+  \small Independent Researcher \\
+  \small \href{mailto:zx4612@mail.ustc.edu.cn}{\texttt{zx4612@mail.ustc.edu.cn}} $\cdot$
+  \href{https://github.com/xi-zhao/qrng-llm}{\texttt{github.com/xi-zhao/qrng-llm}}
+}
+\date{\small December 17, 2026}
+
+\begin{document}
+\maketitle
+\vspace{-1.3em}
+
+\begin{abstract}
+\noindent
+When noisy measurements from a cloud superconducting quantum processor drive nucleus sampling in an autoregressive language model, the selected token is governed jointly by two separable layers: how hardware bit bias deforms the empirical cumulative distribution of random words, and how decoder preprocessing positions each candidate token's integer cutpoints. We develop an exact finite-word framework for $w$-bit midpoint inverse-CDF sampling that links both layers through a single endpoint-difference identity. On the source side, we derive an exact phase-averaged transfer model ($M_0$) for periodic multi-qubit readout streams and prove that, to first order in the mean zero-bias $\bar{\delta}$, the cumulative distortion obeys a model-agnostic \emph{Takagi scaling law}, $F(x)-x \approx 2\bar{\delta}\,T_w(x)$, where $T_w$ is the $w$-truncated Takagi (blancmange) function peaking at $\tfrac{4}{3}\bar{\delta}$ at $x\in\{\tfrac{1}{3},\tfrac{2}{3}\}$. This predicts unconditionally that zero-biased bits sharpen probability-descending nucleus sampling like an effective temperature decrease, whereas vocabulary-ID ordering produces sign-varying shifts that can flip sign upon reordering. Out-of-sample testing on 700,000 raw bits from the cloud superconducting processor QZ03 ($\bar{p}_1=0.451923$, per-position $p_1\in[0.1789,0.50525]$) across 1,060 non-degenerate conditions (two language models, 50 TinyStories prefixes, three sampling regimes, two CDF orderings, and $w\in\{16,32\}$) rejects the nominal target distribution in 743/743 (100\%) large-shift conditions while leaving $M_0$ unrejected in 1,055/1,060 (99.5\%; median residual total variation $0.63\times$ the 97.5\% noise floor); every descending-order condition (530/530) shifts positively (mean $+4.53\pp$, $M_0$ MAE $0.23\pp$), propagating across 20-step autoregressive sequences ($+4.38\pp$ top-token rate, $+0.077$ mean log-probability). On the decoder side, replaying identical 32-bit random words through \code{Qwen2.5-0.5B-Instruct} reveals that inheriting \code{repetition\_penalty=1.1} flips 16/48 formal external-source first tokens (exact uniform-word flip rate 30.03\%, dropping to 0.00457\% when set to 1.0) and interacts directly with the Takagi peak---amplifying prompt P2's raw-bit shift from $+2.59\pp$ (at $x=0.934$) to $+7.03\pp$ (at $x=0.702 \approx 2/3$). Stratifying 12,000 raw words on P1 by hardware readout phase exposes a hidden 48.98\%--81.92\% swing predicted out-of-sample by $M_0$ ($r=0.955$). Conservative NIST SP 800-90B non-IID min-entropy estimation ($h=0.692990$~bit/bit) and Toeplitz extraction (441,600 bits) remove excess CDF distortion across all tested prompts and matched hardware task groups with a preloaded CPU latency ratio of 1.00333 (95\% CI $[0.99604, 1.01121]$) relative to OS CSPRNG, while historical batch pricing (CNY~14.49 per 1,000 tokens at 32~bit/token) bounds direct per-token consumption and motivates cryptographic expansion.
+\end{abstract}
+
+\noindent\textbf{\small Keywords:} {\small superconducting quantum random number generator, large language model nucleus sampling, Takagi function, inverse-CDF sampling, repetition penalty, deterministic decoder replay}
+
+\section{Introduction}
+\label{sec:intro}
+
+Autoregressive language models decode each token by mapping a random draw onto a filtered next-token distribution, commonly via nucleus (top-$p$) sampling~\cite{holtzman}. Recent studies have proposed substituting hardware quantum random number generators (QRNGs) into LLM decoding to mitigate pseudorandom-number supply-chain attacks, demonstrating preloaded photonic pools and measuring inference overhead~\cite{seedhijack}, while open-source adapters expose pluggable entropy interfaces for serving stacks~\cite{qrsampler}. In parallel, cloud-accessible gate-model superconducting quantum processors have been characterized as physical bit generators using raw readout statistics, circuit sweeps, and source-independent protocols~\cite{tamura,iqm,li}, grounded in min-entropy estimation and Toeplitz randomness extraction~\cite{maqrng,renner}. Yet controlled evaluations of biased quantum bits in neural-network weight initialization found no statistically significant downstream effect relative to classical baselines~\cite{heese}, raising a sharper question for generative decoding: \emph{is LLM token sampling similarly insensitive to hardware bit bias, and when a sampled token changes under an external random source, how can one separate source bias from decoder-side score processing?}
+
+A single concrete draw from our decoding benchmark illustrates why both layers must be analyzed together. After the story prefix \code{"there was a kind farmer. He"}, supplying the \emph{exact same} 32-bit random word ($567{,}204{,}666$, midpoint $u\approx 0.13206$) to an offline forward pass of \code{Qwen2.5-0.5B-Instruct}~\cite{qwen} selects \code{"was"}, whereas supplying the same word to the live Hugging Face \code{Transformers} generation loop~\cite{transformers} selects \code{"had"}. Because the random integer never moved, the token flip is caused solely by inherited score preprocessing (\code{repetition\_penalty = 1.1}) shifting candidate probability intervals. Conversely, once a decoder's intervals are fixed, whether a biased bit stream over-samples or under-samples a given token depends not merely on the raw fraction of ones, but on where the token's cumulative interval endpoints sit relative to the deformed CDF of multi-bit integers.
+
+This paper develops a unified analytical and empirical audit of both mechanisms using an archived 700,000-bit batch from the cloud superconducting processor QZ03, its Toeplitz-extracted pool, and an operating-system cryptographically secure pseudorandom number generator (CSPRNG). Our contributions are fourfold:
+\begin{enumerate}\setlength{\itemsep}{0.2em}\setlength{\parsep}{0pt}
+  \item \textbf{Analytical bias-transfer theory.} For $w$-bit midpoint inverse-CDF sampling driven by a periodic $L$-bit hardware readout stream, we derive an exact phase-averaged independent-bit model ($M_0$) and prove a first-order \emph{Takagi scaling law}, $F(x)-x = 2\bar{\delta}\,T_w(x) + \mathcal{O}(\delta^2)$ (connecting classical singular distributions~\cite{takagi,salem,hata,allaart} to LLM decoding). The law establishes universal, architecture-independent predictions for maximum CDF distortion, ordering-induced sharpening under probability-descending sorting, and sign reversals under vocabulary-ID sorting, alongside an end-to-end composability bound highlighting that statistical entropy estimation dominates the failure budget.
+  \item \textbf{Large-grid and multi-step out-of-sample validation.} Across 1,060 non-degenerate conditions spanning two distinct models (\code{stories15M} and \code{Qwen2.5-0.5B-Instruct}), 50 TinyStories prefixes~\cite{tinystories}, three temperature/top-$p$ settings, two CDF orderings, and $w\in\{16,32\}$ (fit on hardware tasks 1--10, tested on tasks 11--20), raw QZ03 bits violate the nominal distribution in 743/743 large-shift conditions while $M_0$ fits 1,055/1,060 (99.5\%). Every descending-order condition (530/530) exhibits strictly positive top-token sharpening, which persists across 20-step autoregressive sequences.
+  \item \textbf{Same-word decoder replay and phase diagnostics.} Replaying frozen 32-bit random words across direct forward logits and \code{generate()} quantifies the exact full-word-space flip rate (30.03\% vs.\ 0.00457\% upon ablating \code{repetition\_penalty}), demonstrates direct coupling between preprocessing and the Takagi peak at $x=2/3$ on prompt P2, and uncovers a 33-percentage-point hardware-phase oscillation on P1 invisible to aggregate averages yet predicted out-of-sample by $M_0$ ($r=0.955$).
+  \item \textbf{Entropy, runtime, software-boundary, and cost accounting.} We document conservative NIST SP 800-90B non-IID min-entropy estimation~\cite{nist90b}, pairwise readout crosstalk, verified Toeplitz extraction, single-host preloaded CPU latency parity (\code{QRNG/CSPRNG} ratio 1.00333), framework EOS/pool-exhaustion edge behaviors, and historical cloud-QPU supply economics, accompanied by a self-contained offline verification archive.
+\end{enumerate}
+
+\section{Theory and Experimental Design}
+\label{sec:methods}
+
+\subsection{Exact Finite-Word Inverse-CDF Sampling}
+\label{sec:sampler}
+
+Let a decoder retain $K$ candidate tokens after logit preprocessing and nucleus truncation (top-$p$), arranged in a chosen deterministic order (either ascending vocabulary ID, \code{id}, or descending probability, \code{desc}) with \code{float64} normalized probabilities $p_0,\dots,p_{K-1}\ge 0$ and cumulative sums $F_j = \sum_{r=0}^j p_r$ ($F_{-1}=0$, $F_{K-1}=1$). At each sampling step, the external sampler reads an unsigned $w$-bit big-endian integer $v \in \{0,\dots,2^w-1\}$, maps it to the midpoint $u(v) = (v + \tfrac{1}{2})/2^w \in (0,1)$, and selects the smallest index $j$ satisfying $F_j > u(v)$ (\code{searchsorted(cdf, u, side='right')}). Defining exact integer cutpoints
+\begin{equation}
+  c_j = \operatorname{clip}\!\left(\lceil 2^w F_j - \tfrac{1}{2}\rceil,\, 0,\, 2^w\right), \qquad c_{-1} = 0,
+  \label{eq:cutpoints}
+\end{equation}
+token $j$ is selected if and only if $c_{j-1} \le v < c_j$ (Appendix~\ref{sec:supp_math}). Under a strictly uniform $w$-bit word, the finite-precision target probability and CDF are $q_j = (c_j - c_{j-1})/2^w$ and $G_j = c_j/2^w$ (differing from \code{float64} targets by at most $\TV = 2.07\times 10^{-8}$ at $w=32$). For any empirical word stream with empirical token probabilities $\widehat{q}_j$ and empirical CDF $\widehat{G}_j = \Pr_{\mathrm{emp}}(v < c_j)$, every token's frequency shift obeys the exact endpoint-difference identity
+\begin{equation}
+  \Delta_j = \widehat{q}_j - q_j = (\widehat{G}_j - G_j) - (\widehat{G}_{j-1} - G_{j-1}).
+  \label{eq:endpoint}
+\end{equation}
+Equation~\eqref{eq:endpoint} separates the problem cleanly: source bias governs the CDF deformation function $\widehat{G}(x) - x$, whereas decoder preprocessing and candidate ordering determine the interval endpoints $[G_{j-1}, G_j)$ at which that function is differenced. We write $\max_j |\widehat{G}_j - G_j|$ for the maximum empirical CDF error and $\TV(a,b) = \tfrac{1}{2}\sum_j |a_j - b_j|$ for total variation distance.
+
+To quantify how much of the entire random-word space changes output when switching between two decoder entries on the same prompt, let $I_t$ and $J_t$ denote the half-open integer intervals assigned to vocabulary token $t$ by the two entries (empty if $t$ is excluded). A uniform 32-bit word produces the same token under both entries if and only if $v \in I_t \cap J_t$, yielding the exact uniform-word flip rate
+\begin{equation}
+  \rho_{\mathrm{flip}} = 1 - 2^{-32}\sum_{t} |I_t \cap J_t|.
+  \label{eq:fliprate}
+\end{equation}
+Unlike $\TV$, $\rho_{\mathrm{flip}}$ captures interval misalignment even when two distributions have small marginal differences or reordered supports.
+
+\subsection{Phase-Aware Transfer Model (\texorpdfstring{$M_0$}{M0}) and First-Order Takagi Law}
+\label{sec:theory}
+
+Consider raw measurement bits concatenated row-major from an $L$-qubit processor ($L=35$ on QZ03) with per-position ones probabilities $p_0,\dots,p_{L-1}$ and zero-biases $\delta_q = \tfrac{1}{2} - p_q$ ($\bar{\delta} = L^{-1}\sum_{q=0}^{L-1}\delta_q$). Packing consecutive bits into $w$-bit big-endian words causes the $i$-th word's most significant bit (MSB) to begin at readout phase $\phi_i = (i\cdot w) \bmod L$. When $\gcd(w, L) = 1$ (true for both $w=16$ and $w=32$ with $L=35$), every readout position serves equally often as the MSB across every $L$ consecutive words.
+
+\begin{proposition}[Exact Phase-Averaged Transfer Model $M_0$]
+\label{prop:m0}
+Assume bits are mutually independent with position-dependent probability $\pi_r(\phi) = p_{(\phi + r)\bmod L}$ for bit $r \in \{0,\dots,w-1\}$ ($r=0$ is the MSB) in a word starting at phase $\phi$. For any integer threshold $k \in \{1,\dots,2^w-1\}$ with binary expansion $(b_0,\dots,b_{w-1})$, decomposing $\{V < k\}$ by the first bit where $V$ falls below $k$ yields
+\begin{equation}
+  F_{\phi}(k) = \Pr_{\phi}(V < k) = \sum_{r=0}^{w-1} \mathbf{1}\{b_r = 1\}\,(1 - \pi_r(\phi)) \prod_{s=0}^{r-1} \pi_s(\phi)^{b_s}\bigl(1 - \pi_s(\phi)\bigr)^{1-b_s},
+  \label{eq:m0}
+\end{equation}
+with $F_{\phi}(0)=0$ and $F_{\phi}(2^w)=1$. Averaging over the empirical phase weights $\omega_{\phi}$ gives the $M_0$ CDF $F_{M_0}(k) = \sum_{\phi=0}^{L-1} \omega_{\phi} F_{\phi}(k)$ and predicted token probabilities $Q_j = F_{M_0}(c_j) - F_{M_0}(c_{j-1})$. Setting all $\pi_r \equiv \hat{p}$ recovers the single-parameter IID Bernoulli reference $H_{\hat{p}}(k)$.
+\end{proposition}
+
+\begin{theorem}[First-Order Takagi Scaling Law]
+\label{thm:takagi}
+Let $x = k/2^w = \sum_{r=0}^{w-1} b_r 2^{-(r+1)}$ and expand~\eqref{eq:m0} to first order in $\delta_q = \tfrac{1}{2} - p_q$. For uniform phase weights $\omega_{\phi} = 1/L$ (achieved whenever $\gcd(w,L)=1$ over full $L$-word cycles), per-position biases average linearly to $\bar{\delta}$, giving
+\begin{equation}
+  F_{M_0}(x) - x = 2\bar{\delta}\, T_w(x) + \mathcal{O}(\delta^2), \qquad
+  T_w(x) = \sum_{n=0}^{w-1} \frac{s(2^n x)}{2^n},
+  \label{eq:takagi}
+\end{equation}
+where $s(y) = \min(\{y\}, 1-\{y\})$ is the distance from $y$ to the nearest integer and $T_w$ is the $w$-truncated Takagi (blancmange) function~\cite{takagi,allaart} (proof in Appendix~\ref{sec:supp_math}).
+\end{theorem}
+
+Theorem~\ref{thm:takagi} connects biased inverse-CDF decoding to the classical derivative of Salem's singular distribution~\cite{salem,hata} at $p=\tfrac{1}{2}$ and yields four immediate, architecture-independent corollaries for zero-biased hardware ($\bar{\delta} > 0$, as typical under superconducting $T_1$ relaxation):
+\begin{corollary}[Universal Distortion and Ordering Asymmetry]
+\label{cor:ordering}
+To first order in $\bar{\delta} > 0$:
+\begin{enumerate}\setlength{\itemsep}{0.15em}\setlength{\parsep}{0pt}
+  \item \textbf{Universal CDF peak:} $\max_{x\in[0,1]} [F_{M_0}(x)-x] \approx 2\bar{\delta}\max_x T(x) = \tfrac{4}{3}\bar{\delta}$, attained at $x \in \{\tfrac{1}{3}, \tfrac{2}{3}\}$ ($\approx 6.41\pp$ for QZ03's $\bar{\delta}=0.048077$).
+  \item \textbf{Model-agnostic token shift:} $\Delta_j \approx 2\bar{\delta}\,[T_w(G_j) - T_w(G_{j-1})]$, depending solely on CDF cutpoints rather than model architecture.
+  \item \textbf{Descending-order sharpening:} Under probability-descending sorting (\code{desc}), the highest-probability token occupies $[0, q_{\max})$ with $G_{-1}=0$ and $T_w(0)=0$, so $\Delta_{\mathrm{top}} \approx 2\bar{\delta}\,T_w(q_{\max}) > 0$ strictly for every non-degenerate distribution ($0 < q_{\max} < 1$)---acting as an effective temperature decrease.
+  \item \textbf{ID-order sign variability and unbounded variation:} Under vocabulary-ID sorting (\code{id}), $G_{j-1}$ and $G_j$ fall anywhere in $[0,1]$, allowing $\Delta_j$ to be positive, negative, or to flip sign when reordering identical candidate probabilities; because $T$ has unbounded total variation, finer supports can accumulate larger total variation $\TV \approx \bar{\delta}\sum_j |T_w(G_j)-T_w(G_{j-1})|$.
+\end{enumerate}
+\end{corollary}
+
+For multi-step generation and Toeplitz post-processing, standard hybrid arguments bound both sequence propagation and extraction error:
+
+\begin{proposition}[Sequence Propagation and Composable Extraction Error]
+\label{prop:compose}
+(a) If step-$t$ random words are independent and induce step-wise total variation shift $\tau_t$, the $T$-step autoregressive sequence distribution shifts by at most $\sum_{t=1}^{T} \tau_t$.
+(b) Let a strong Toeplitz extractor compress $B$ independent $n_{\mathrm{in}}$-bit blocks of min-entropy $\ge k_{\mathrm{in}}$ into $m_{\mathrm{out}}$ bits each using a reused uniform seed independent of the source~\cite{maqrng,renner}. If the lower bound $k_{\mathrm{in}}$ is certified by a statistical estimator with failure probability $\varepsilon_{\mathrm{est}}$, then for any downstream decoding algorithm the total variation distance to ideal uniform sampling is bounded by
+\begin{equation}
+  \varepsilon_{\mathrm{tot}} \le B\cdot \tfrac{1}{2}\, 2^{-(k_{\mathrm{in}} - m_{\mathrm{out}})/2} + \varepsilon_{\mathrm{est}}.
+  \label{eq:compose}
+\end{equation}
+\end{proposition}
+
+Crucially,~\eqref{eq:compose} shows why statistical min-entropy estimation cannot be ignored when quoting cryptographic-looking extractor bounds: with $B=100$ and $k_{\mathrm{in}}-m_{\mathrm{out}}\ge 200$, the leftover-hash term is $B\varepsilon_{\mathrm{ext}} < 2^{-94}$, whereas a 99\% statistical confidence bound contributes $\varepsilon_{\mathrm{est}} \sim 10^{-2}$ and completely dominates $\varepsilon_{\mathrm{tot}}$. Establishing a conditional security bound against side information with seed reuse further requires a joint conditional min-entropy bound across blocks~\cite{maqrng,renner}.
+
+\subsection{Quantum Batch, Protocols, and Experimental Setups}
+\label{sec:protocol}
+
+\paragraph{Superconducting hardware batch and extraction.}
+Raw measurements come from an archived batch collected on cloud superconducting processor QZ03 on 7~November 2026: 20 jobs $\times$ 1,000 shots $\times$ 35 readout bits ($700{,}000$ bits total). Circuit metadata records reset, all-qubit Hadamard gates, barrier, and \code{x21+measure} with readout error mitigation disabled; platform documentation describes \code{x21} as a readout pulse on the $\lvert 1\rangle\text{--}\lvert 2\rangle$ subspace, though per-pulse calibration schedules and physical-qubit index mappings were not independently exposed. Concatenating records by job, shot, and return-bit order yields $\bar{p}_1 = 0.451923$ ($\bar{\delta} = 0.048077$). Following conservative non-IID NIST SP 800-90B evaluation~\cite{nist90b} ($h = 0.692990$~bit/bit; Section~\ref{sec:res_source}), the raw stream is partitioned into $B=100$ blocks of $n_{\mathrm{in}}=7{,}000$ bits and compressed via $\mathrm{GF}(2)$ Toeplitz hashing (using an archived 11,415-bit OS-CSPRNG seed $s$, $T_{ij}=s_{i-j+6999}$) to $m_{\mathrm{out}} = 8\lfloor 0.95(7{,}000h - 200)/8\rfloor = 4{,}416$ bits per block, producing $441{,}600$ extracted bits ($\bar{p}_1 = 0.500593$), verified bit-for-bit against FFT-based convolution.
+
+\paragraph{Experiment A: 1,060-condition out-of-sample transfer grid and 20-step sequences.}
+To test Proposition~\ref{prop:m0} and Theorem~\ref{thm:takagi} broadly without new hardware expenditure, we evaluate two models differing by $33\times$ in scale and vocabulary: \code{stories15M} (15M parameters, 32k vocabulary) and \code{Qwen2.5-0.5B-Instruct} (0.5B parameters, 152k vocabulary) across 50 deduplicated 10-word TinyStories validation prefixes~\cite{tinystories}, three sampling regimes (\code{S1}: $T=1.0, p=0.90$; \code{S2}: $T=0.7, p=0.95$; \code{S3}: $T=1.3, p=0.95$), both CDF orderings (\code{id} and \code{desc}), and two word widths ($w\in\{16, 32\}$). Excluding 280 degenerate single-candidate conditions (out of 2,400 across both split directions) leaves 1,060 non-degenerate conditions per direction. In the primary out-of-sample split, per-bit $p_q$ is estimated strictly on hardware tasks 1--10 ($350{,}000$ bits) and tested on non-overlapping tasks 11--20 ($n=21{,}875$ words at $w=16$; $n=10{,}937$ words at $w=32$); the reverse split ($11\text{--}20 \to 1\text{--}10$) audits hardware drift sensitivity. For each condition we run $\chi^2$ goodness-of-fit tests ($\alpha=0.01$, pooling bins with expected count $<5$) against target $P$, $M_0$, and Takagi, and benchmark $\TV$ against the 97.5th percentile of 500 ideal multinomial draws (the \emph{noise floor}). Large-shift conditions are defined pre-test as $\TV(M_0, P) \ge 2\times \text{noise floor}$. To examine autoregressive propagation, we additionally analyze 20-step continuations on \code{stories15M} (\code{S1}, cycling the 50 prefixes) comparing raw tasks 11--20 words ($n=546$ sequences at $w=32$, $1{,}093$ at $w=16$), $M_0$-simulated independent bitstreams ($2\times$ sequences, fit on tasks 1--10), and OS-CSPRNG draws via 10,000-replicate bootstrap 95\% CIs on per-step top-token fraction and mean log-probability.
+
+\paragraph{Experiment B: Same-word decoder replay and single-host runtime benchmark.}
+On \code{Qwen2.5-0.5B-Instruct} under \code{Transformers 5.22.2} (Apple M3 Pro CPU, \code{float32}, 4 compute / 1 interop threads, SDPA, KV cache, batch size 1), an external \code{LogitsProcessor} adapter (\code{hf\_adapter.py}) compares three paths over the first six prefixes (P0--P5): (i) \emph{fixed forward} (\code{first\_distribution}), applying $T=1.0, \text{top-}p=0.90$ directly to last-position logits in \code{float64}; (ii) \emph{external generation} (\code{do\_sample=False}), which inherits \code{repetition\_penalty = 1.1} from \code{generation\_config.json} before invoking the 32-bit \code{id}-ordered inverse-CDF sampler; and (iii) \emph{native generation} (\code{do\_sample=True, top\_k=0}), using \code{repetition\_penalty = 1.1} and \code{float32} multinomial draws. Distributional fidelity uses non-overlapping 2,000-word windows per prompt (12,000 words per source: raw tasks 1--11, extracted QRNG, OS CSPRNG) replayed through both entries, evaluated with Bonferroni-adjusted 95\% Wilson intervals~\cite{wilson} (per source and entry, $z=\Phi^{-1}(1-0.05/12)\approx 2.6383$) against an illustrative $\pm 3\pp$ margin alongside exact ideal-uniform pass probabilities and $E[\widehat{\TV}]$. For out-of-sample raw-bias prediction on these six prompts, tasks 12--20 ($315{,}000$ non-overlapping bits, $\hat{p}=0.452390476$) fit both the single-parameter IID model and $M_0$. Runtime timing runs 24 randomized paired blocks (6 prompts $\times$ 4 repeats $\times$ 3 paths = 72 formal 24-token requests, 1,728 tokens, excluding 3 warmups), estimating mean paired latency ratios via 10,000-replicate block and within-prompt stratified bootstraps.
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Hardware Bias, Crosstalk Clusters, and Conservative Entropy Estimation}
+\label{sec:res_source}
+
+The QZ03 batch exhibits strong per-position readout asymmetry coupled with localized multi-qubit correlations and mild cross-task drift (Figure~\ref{fig:source_bias}). Across the 35 return positions, empirical $P(\text{bit}=1)$ spans from $0.1789$ at position 18 and $0.2073$ at position 14 up to $0.50525$ at position 21 (grand mean $0.451923$). Job-level means range narrowly from $0.4461$ (task 6) to $0.4576$ (task 2), yet the full $20 \times 35$ contingency test rejects strict task homogeneity ($\chi^2 = 783.59$, $\text{df}=665$, $p = 9.86\times 10^{-4}$), with individual positions shifting by up to $1.81\pp$ between tasks 1--10 and 11--20 (e.g., position 2: $0.4875 \to 0.5056$) while the overall half means remain statistically indistinguishable ($0.4516$ vs.\ $0.4522$, $z=-0.52$, $p=0.60$).
+
+Across all $\binom{35}{2}=595$ intra-shot bit pairs, 11 pairs remain significant after Benjamini--Hochberg correction, forming three connected clusters: a 9-bit cluster $\{19,20,21,25,26,28,32,33,34\}$ led by anti-correlation $r=-0.2053$ ($p=2.88\times 10^{-185}$) between positions 20 and 33, plus pairs $\{1,13\}$ ($r=0.0248$) and $\{9,14\}$ ($r=-0.0259$). Accounting for these clusters lowers the empirical blockwise joint min-entropy estimate from $0.855$~bit/bit (per-bit most-common-value) to $0.824$~bit/bit (worst half, tasks 1--10). Running the official NIST SP 800-90B non-IID suite on the 700,000-bit stream (noting this lies below the standard's $10^6$-sample recommendation) yields $h = 0.692990$~bit/bit from the binding Compression estimator, with the other nine estimators spanning $0.858\text{--}0.981$ (Table~\ref{tab:90b}). This conservative rate invalidated an earlier 0.785 extraction ratio (which required $h \ge 0.814$ at $\varepsilon_{\mathrm{ext}}=2^{-100}$). Re-extracting at $4{,}416/7{,}000 = 0.6309$ yields 441,600 bits ($\bar{p}_1 = 0.500593$) that remain unrejected on 11/11 outputs of our corrected 9-family NIST STS subset ($p\in[0.2024, 0.9262]$), compared to 2/11 for raw bits (Table~\ref{tab:nist}).
+
+\subsection{Validation of the Takagi Law, Exact \texorpdfstring{$M_0$}{M0}, and Multi-Step Sequence Sharpening}
+\label{sec:res_grid}
+
+Figure~\ref{fig:takagi_grid} and Table~\ref{tab:grid} present the 1,060-condition out-of-sample validation across \code{stories15M} and \code{Qwen2.5-0.5B-Instruct}. Figure~\ref{fig:takagi_grid}a compares the empirical CDF distortion $\widehat{G}(x)-x$ of raw 32-bit words from tasks 11--20 against the out-of-sample $M_0$ curve (fit on tasks 1--10) and the first-order Takagi curve $2\bar{\delta}\,T_{32}(x)$: the fractal double-arch geometry with peaks at $x=\tfrac{1}{3}$ and $\tfrac{2}{3}$ ($\approx 6.4\pp$) reproduces the hardware CDF distortion across the full unit interval, while exact $M_0$ additionally captures the slight right-left asymmetry induced by $\mathcal{O}(\delta^2)$ and bit-position heterogeneity.
+
+\begin{figure}[t]
+\centering
+\includegraphics{figures_en/fig1_takagi_grid.pdf}
+\caption{\textbf{Takagi CDF distortion law and 1,060-condition out-of-sample validation.} \textbf{a}, Empirical CDF distortion $\widehat{G}(x)-x$ of 32-bit raw QZ03 words (tasks 11--20, $n=10{,}937$) compared with out-of-sample exact $M_0$ (fit on tasks 1--10) and the first-order Takagi law $2\bar{\delta}\,T_{32}(x)$; red dots mark prompt P2's cutpoint shift from fixed forward ($0.934$) onto the $x\approx 2/3$ Takagi peak under \code{generate()} ($0.702$). \textbf{b}, Predicted ($M_0$) versus observed top-token frequency shifts across all 1,060 valid primary conditions (530 probability-descending, 530 vocabulary-ID). Every descending condition shifts strictly positively ($530/530$, $M_0$ MAE $0.23\pp$). \textbf{c}, Ratio of empirical total variation distance to the 97.5\% multinomial noise floor across all 1,060 conditions (box: IQR and median; whiskers: 5th--95th percentiles; diamonds: 90th percentile). Exact $M_0$ collapses median distortion from $3.99\times$ to $0.63\times$ the noise floor (first-order Takagi: $0.84\times$).}
+\label{fig:takagi_grid}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\small
+\caption{\textbf{Out-of-sample bias-transfer grid across two models, 50 prompts, three sampling regimes, two CDF orderings, and $w\in\{16,32\}$.} Large-shift conditions satisfy $\TV(M_0,P) \ge 2\times\text{noise floor}$; goodness-of-fit uses $\chi^2$ at $\alpha=0.01$. Final column reports median $\TV(\mathrm{emp}, M_0)/\text{floor}_{97.5}$.}
+\label{tab:grid}
+\resizebox{\linewidth}{!}{\input{generated_en/tab_grid.tex}}
+\end{table}
+
+Across the 1,060 primary conditions, raw QZ03 bits induce a median total variation distortion of $\TV(\mathrm{emp},P)=0.0648$ (90th percentile $0.1422$, maximum $0.2988$) and cause the nominal distribution $P$ to be rejected in \textbf{743/743 (100\%)} large-shift conditions. Replacing $P$ by exact $M_0$ leaves \textbf{1,055/1,060 (99.5\%)} conditions unrejected ($527/530$ at $w=16$; $528/530$ at $w=32$; $100.0\%$ on \code{stories15M} and $99.3\%$ on \code{Qwen2.5-0.5B-Instruct} at $w=32$), lowering median $\TV(\mathrm{emp}, M_0)$ to $0.0076$ ($0.63\times$ the noise floor, 90th percentile $0.90\times$; Figure~\ref{fig:takagi_grid}c). On the reverse split ($11\text{--}20 \to 1\text{--}10$), $M_0$ remains unrejected in $525/530$ ($99.1\%$) conditions at $w=32$ and $469/530$ ($88.5\%$) at $w=16$, where the $2\times$ larger sample ($n=21{,}875$) begins resolving the cross-half per-position drift and intra-shot correlations noted in Section~\ref{sec:res_source}; even within the 61 rejected reverse-$w=16$ cells, median residual $\TV(\mathrm{emp}, M_0)$ is $0.0061$, nearly $8\times$ smaller than $\TV(\mathrm{emp}, P)=0.0476$.
+
+The grid sharply confirms both the predictive power and the truncation boundary of the first-order Takagi law. For top-token shifts, descending CDF ordering yields positive observed shifts in \textbf{530/530 (100.0\%)} primary conditions (Figure~\ref{fig:takagi_grid}b), with mean observed sharpening $+4.53\pp$ closely tracked by Takagi ($+4.67\pp$, MAE $0.32\pp$ vs.\ zero-shift baseline $4.53\pp$) and $M_0$ ($+4.69\pp$, MAE $0.23\pp$). Under vocabulary-ID ordering, observed shifts are positive in only $336/530$ ($63.4\%$) conditions (mean $+0.71\pp$), with MAE reduced from $2.81\pp$ to $0.37\pp$ (Takagi) and $0.23\pp$ ($M_0$). Under full-support $\chi^2$ testing at $n \ge 10{,}937$, Takagi is unrejected in $513/1{,}060$ ($48.4\%$) primary conditions ($64.3\%$ at $w=32$, $32.5\%$ at $w=16$), delineating the sample scale at which $\mathcal{O}(\delta^2)$ curvature and bit heterogeneity separate $M_0$ from the linear approximation.
+
+Multi-step autoregressive continuations on \code{stories15M} (20 tokens, \code{S1}, 50 prompts cycled) verify that ordering-induced sharpening persists across full sequences (Figure~\ref{fig:seq_lat}a). Under 32-bit descending ordering ($n=546$ raw sequences), raw QZ03 bits increase the per-step top-token selection rate from $75.76\%$ (ideal CSPRNG) to $80.14\%$ ($+4.38\pp$, 95\% bootstrap CI $[+3.16, +5.59]\pp$) and raise mean per-token log-probability from $-0.6850$ to $-0.6083$ ($+0.0766$, 95\% CI $[+0.0445, +0.1091]$). The $M_0$ simulation reproduces both shifts ($79.78\%$ and $-0.6134$; raw minus $M_0$ CIs $[-0.66, +1.33]\pp$ and $[-0.0215, +0.0313]$ span zero). Under vocabulary-ID ordering, opposite-signed single-step shifts average out over 20 steps: raw minus ideal is $-0.05\pp$ ($[-1.30, +1.17]\pp$) at $w=32$ and $+0.22\pp$ ($[-0.67, +1.09]\pp$) at $w=16$ ($n=1{,}093$), again agreeing with $M_0$ on every metric. (As documented in the evidence index, archived sequence outputs store summary statistics rather than raw per-sequence arrays, and the original bootstrap did not stratify by prompt.)
+
+\subsection{Same-Word Decoder Replay, Takagi-Peak Amplification, and Phase Stratification}
+\label{sec:res_replay}
+
+\begin{figure}[t]
+\centering
+\includegraphics{figures_en/fig2_decoder_phase.pdf}
+\caption{\textbf{Same-word decoder replay and hidden 35-phase hardware structure in \code{Qwen2.5-0.5B-Instruct}.} \textbf{a}, Inherited \code{repetition\_penalty=1.1} swaps the leading candidates of prompt P4 (\code{"was"} $26.5\% \to 5.6\%$; \code{"had"} $20.8\% \to 26.0\%$), flipping 79.66\% of all uniform 32-bit words. \textbf{b}, Top-token shifts on P0--P5 (2,000 raw words each) under fixed forward (blue circles) and generation step 1 (red diamonds) versus out-of-sample $M_0$ predictions (open squares, fit on tasks 12--20); gray band denotes the $\pm 3\pp$ illustrative margin. On P2, preprocessing moves $q_{\mathrm{top}}$ onto the Takagi peak and amplifies the shift from $+2.59\pp$ to $+7.03\pp$. \textbf{c}, Stratifying all 12,000 raw test words replayed on P1 generation step 1 by starting hardware bit position ($32j \bmod 35$) reveals a $48.98\%\text{--}81.92\%$ oscillation missed by the flat IID baseline ($55.90\%$) yet accurately predicted out-of-sample by $M_0$ ($r=0.955$, MAE $1.82\pp$).}
+\label{fig:decoder_phase}
+\end{figure}
+
+Replaying local weights of \code{Qwen2.5-0.5B-Instruct} reproduces all 72 formal requests (1,728 tokens) and all 1,152 per-step external records verbatim, with separate single-step \code{generate()} calls matching every step-1 log entry. On prompt P4 (\code{"there was a kind farmer. He"}), \code{"was"} (ID~572) already appears in the prompt; inheriting \code{repetition\_penalty=1.1} reduces its finite target probability from $26.54\%$ to $5.62\%$, elevating \code{"had"} (ID~1030) from $20.83\%$ to $25.97\%$ and expanding the top-$p$ support from 57 to 75 tokens (Figure~\ref{fig:decoder_phase}a). Consequently, QRNG repeat~0's first word ($567{,}204{,}666$, $u\approx 0.13206$) falls inside \code{"was"}'s fixed-forward interval $[0.00269, 0.26809)$ but inside \code{"had"}'s generation-step-1 interval $[0.06292, 0.32265)$. Across the 48 formal external requests, holding each first 32-bit word identical flips \textbf{16/48} selected first tokens (P0--P5: 2, 3, 3, 0, 8, 0; three of P4's eight flips map \code{"was"} directly to \code{"had"}). Evaluating~\eqref{eq:fliprate} over all $2^{32}$ integers yields exact uniform-word flip rates from $3.17\%$ on P3 and $0.018\%$ on P5 up to $49.29\%$ on P1 and $79.66\%$ on P4, with an equal-weight six-prompt mean of \textbf{30.03\%} (Table~\ref{tab:cdf}). Setting only \code{repetition\_penalty=1.0} restores all six candidate supports identically, drops formal-request flips to \textbf{0/48}, and reduces the uniform-word flip rate by four orders of magnitude to \textbf{0.00457\%} ($45.7$~ppm; residual floating-point $\TV \le 3.57\times 10^{-6}$, causing 2 boundary-crossing flips across all 36,000 fidelity draws: raw word $647{,}938{,}427$ on P5 and CSPRNG word $2{,}776{,}793{,}304$ on P4).
+
+\begin{table}[t]
+\centering
+\small
+\caption{\textbf{Same-word decoder flip rates and maximum empirical CDF error ($\max_j|\widehat{G}_j - G_j|$) across both entries on \code{Qwen2.5-0.5B-Instruct}.} Req.: flips among 8 formal first words per prompt; $r{=}1.1$ and $r{=}1.0$ (in parts per million): exact flip rate~\eqref{eq:fliprate} over all $2^{32}$ words. CDF errors use 2,000-word non-overlapping windows per source.}
+\label{tab:cdf}
+\resizebox{\linewidth}{!}{\input{generated_en/tab_cdf.tex}}
+\end{table}
+
+Crucially, decoder preprocessing and source bias do not merely coexist---they couple nonlinearly through the Takagi curve. On P2, token ID~264 appears in the prompt, so \code{repetition\_penalty=1.1} shifts its top-token cutpoint from $q_{\mathrm{top}}=0.9341$ down to $0.7017$ (Figure~\ref{fig:takagi_grid}a). At $x=0.9341$, $T_{32}(x)=0.2720$ predicts a $+2.59\pp$ shift---matching the observed $+2.59\pp$ fixed-forward shift to two decimal places. At $x=0.7017$, the cutpoint lands beside the global Takagi peak at $x=\tfrac{2}{3}$ ($T_{32}(0.7017)=0.6304$, $2.32\times$ higher), amplifying the observed shift of the \emph{exact same 2,000 raw words} to \textbf{$+7.03\pp$} (1,544/2,000 hits; $M_0$ predicts $+5.75\pp$, Takagi $+6.00\pp$, Figure~\ref{fig:decoder_phase}b). Across all 36 Bonferroni--Wilson intervals (18 per entry; full listing in Table~\ref{tab:intervals}), 17 lie wholly within $\pm 3\pp$, 18 straddle the margin, and \textbf{P2 raw generation step 1} ($[+4.46, +9.41]\pp$) is the sole interval lying entirely outside. Meanwhile, on fixed-forward P3, \code{"Lily"} (ID~47290) exhibits $-1.44\pp$ shift ($+7.27\pp$ left minus $+5.84\pp$ right cumulative error; 93/2,000 hits) under \code{id} ordering; keeping the exact same probabilities and 2,000 raw words while sorting by \code{desc} moves \code{"Lily"} to $[0, 0.0609)$ and flips its count to 164 ($+2.11\pp$).
+
+Aggregate predictions on the six original windows already show large gains over a zero-shift baseline: fitting on non-overlapping tasks 12--20 reduces six-prompt MAE from $2.21\pp$ (fixed) and $3.02\pp$ (generate) to $0.41\pp$ and $0.75\pp$ under the single-parameter IID Bernoulli reference ($6/6$ matching signs in each entry; $36/36$ fixed and $35/36$ generate across all cross-window pairings, Appendix~\ref{sec:supp_sens}), and to $0.39\pp$ and $0.74\pp$ under $M_0$. Yet aggregate accuracy conceals severe phase-dependent bias from QZ03's 35-bit cycle. Replaying all 12,000 raw test words onto P1 generation step 1 yields an aggregate top-token hit rate of $55.92\%$ ($6{,}710/12{,}000$), virtually identical to the flat IID prediction ($55.90\%$). Stratifying by starting bit position $\phi = 32j \bmod 35$ ($n=343$ words per stratum; Figure~\ref{fig:decoder_phase}c), however, reveals a dramatic swing from \textbf{$48.98\%$} at position 2 ($168/343$) to \textbf{$81.92\%$} at position 18 ($281/343$; position 21: $53.64\%$, $184/343$). Because P1's top-token interval $[0, 0.5071)$ is dominated by $\text{MSB}=0$, position 18's low $p_1$ ($0.1789$) directly forces its MSB to be zero $82\%$ of the time. Out-of-sample $M_0$ (fit on tasks 12--20) predicts this exact 35-position profile from $50.25\%$ (pos~2) to $82.80\%$ (pos~18) with \textbf{Pearson $r=0.9547$ and MAE $=1.82\pp$} (below the $\sim 2.6\pp$ per-stratum binomial standard error).
+
+Toeplitz extraction eliminates excess hardware distortion across every prompt and control (Table~\ref{tab:cdf}): raw bits exhibit the largest $\max_j |\widehat{G}_j - G_j|$ on $6/6$ prompts in both entries, $36/36$ fixed cross-window pairings, and $30/30$ matched 4-task hardware groups per entry (Appendix~\ref{sec:supp_sens}), whereas QRNG and CSPRNG trade places across entries (swapping rank on P2 and P4). Table~\ref{tab:calibration} further illustrates why naive pass counts under a fixed tolerance can mislead: even for strictly uniform 32-bit words, \code{repetition\_penalty=1.1} drops P1's ideal pass probability from $85.8\%$ to $3.6\%$ (because binomial variance peaks near $q_{\mathrm{top}}=0.5071$), lowering expected ideal passes from $4.54$ to $2.96$ (observed \code{raw}/\code{QRNG}/\code{CSPRNG} passes: $2, 4, 4$ fixed vs.\ $2, 2, 3$ generate) and explaining why 540-candidate P3 exhibits $E[\widehat{\TV}]=0.1690$ (matching QRNG's empirical $0.1689$).
+
+\begin{table}[t]
+\centering
+\small
+\caption{\textbf{Ideal independent uniform 32-bit calibration reference ($n=2{,}000$, $\pm 3\pp$ Bonferroni--Wilson margin).} Moving target probability $q_{\mathrm{top}}$ toward $0.5$ via \code{repetition\_penalty=1.1} sharply lowers pass probability even for strictly uniform words.}
+\label{tab:calibration}
+\input{generated_en/tab_calibration.tex}
+\end{table}
+
+\subsection{Preloaded Decoding Latency, Software Boundaries, and Batch Supply Economics}
+\label{sec:res_perf}
+
+\begin{figure}[t]
+\centering
+\includegraphics{figures_en/fig3_sequence_latency.pdf}
+\caption{\textbf{Autoregressive 20-step sequence sharpening and single-host preloaded decoding latency.} \textbf{a}, Difference in per-step top-token selection rate on 20-step \code{stories15M} continuations ($n=546$ sequences at $w=32$, $1{,}093$ at $w=16$; 95\% bootstrap CIs). Raw bits significantly sharpen descending-order generation ($+4.38\pp$, mean $\log p$ $+0.0766$), while \code{raw}$-M_0$ intervals span zero in all configurations. \textbf{b}, Mean paired whole-request latency ratios (24 paired blocks of 24-token \code{Qwen2.5-0.5B-Instruct} requests on Apple M3 Pro CPU, 95\% block-bootstrap CIs; within-prompt stratified \code{QRNG/CSPRNG} CI $[0.9968, 1.0106]$).}
+\label{fig:seq_lat}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\small
+\caption{\textbf{Single-host preloaded decoding performance on Apple M3 Pro CPU} (24 formal 24-token requests and 576 tokens per path, excluding 3 warmups). Median TTFT is the median time-to-first-token across 24 requests; throughput equals 576 tokens divided by cumulative request seconds.}
+\label{tab:performance}
+\input{generated_en/tab_performance.tex}
+\end{table}
+
+Table~\ref{tab:performance} and Figure~\ref{fig:seq_lat}b report timing across the 72 formal 24-token requests under the default \code{repetition\_penalty=1.1} configuration. Preloaded \code{QRNG} and \code{CSPRNG} achieve nearly identical median request latencies ($1.474$~s vs.\ $1.471$~s; aggregate throughput $16.29$ vs.\ $16.34$~tok/s), both slightly faster than the native \code{float32} multinomial path ($1.521$~s, reflecting precision/implementation differences rather than entropy source cost). Across the 24 prompt-and-length-matched external pairs (all 24 pairs produced distinct token trajectories), the mean paired \code{QRNG/CSPRNG} latency ratio is \textbf{1.00333}, with 95\% pooled block-bootstrap CI $[0.99604, 1.01121]$ and within-prompt stratified CI $[0.99681, 1.01063]$ ($+0.33\%$, spanning $-0.40\%$ to $+1.12\%$).
+
+Code-level verification also surfaces two operational edge semantics relevant to serving adapters. First, although the frozen adapter passes \code{eos\_token\_id=None} to request fixed-length output, \code{Transformers 5.22.2} inherits model EOS tokens ($151645, 151643$) and retains \code{EosTokenCriteria} on both native and external paths: forcing step-1 selection of token 151645 terminates after 1 token and triggers the post-hoc length check (none of the 72 formal requests emitted EOS across all 1,728 tokens). Second, on a memory pool with only two remaining 32-bit words, a single oversized read fails atomically without advancing the cursor ($0$ bits consumed), whereas multi-step token generation consumes 64 bits across steps 1--2 before failing at step 3, with consumed words permanently recorded in the ledger.
+
+Finally, server-side timestamps from the historical QZ03 batch separate cloud bit supply from local consumption. The 20 jobs spanned $159$~s server-side ($1$~s for job~1, a $121$~s inter-job gap, and $37$~s across jobs 2--20; client queueing/download latency unlogged), equivalent to $86.8$ extracted 32-bit words/s over the full span ($354.3$ words/s over jobs 2--20). At the historical batch charge of CNY~200 for 441,600 extracted bits, raw-to-extracted supply cost is \textbf{CNY~452.90/Mbit}, or \textbf{CNY~14.49 per 1,000 tokens} at 32 bits/token; the full 13,800-word pool supplies 575 complete 24-token requests ($\approx 14.1$~min of net single-stream CPU generation).
+
+\section{Discussion}
+\label{sec:discussion}
+
+Our findings establish that auditing physical randomness in language model decoding requires tracking both the empirical word distribution and the decoder's exact cutpoint geometry. Through the endpoint-difference identity~\eqref{eq:endpoint} and the first-order Takagi law~\eqref{eq:takagi}, a noisy superconducting bit stream behaves predictably across model scales and prompts, yet its observable impact is strongly mediated by candidate ordering and score preprocessing---as exemplified by P2's Takagi-peak amplification ($+2.59\pp \to +7.03\pp$), P3's ordering-induced sign flip ($-1.44\pp \to +2.11\pp$), and P4's 79.66\% same-word flip rate under inherited \code{repetition\_penalty=1.1}.
+
+This perspective reconciles and extends prior literature. Heese et al.~\cite{heese} demonstrated that biased gate-model quantum bits produce negligible differences during neural-network weight initialization and argued that any observed effect stems from classical bias rather than quantumness. Our results confirm their mechanism attribution---an independent-bit classical bias model ($M_0$) explains 99.5\% of 1,060 decoding conditions---while showing that inverse-CDF token sampling is qualitatively \emph{more} sensitive than weight initialization: a modest $4.8\pp$ mean bit bias produces $6\text{--}30\pp$ total variation shifts and systematically sharpens descending-order autoregressive sequences. Relative to photonic QRNG-LLM defenses~\cite{seedhijack} and pluggable sampler frameworks~\cite{qrsampler}, same-word replay adds a deterministic diagnostic that distinguishes true source-side discrepancies from silent framework defaults (such as inherited \code{generation\_config.json} penalties), while phase stratification reveals how a single-parameter summary can appear accurate globally ($55.92\%$ vs.\ $55.90\%$) even when individual hardware readout phases swing by over $30\pp$.
+
+Practically, isolating decoder-entry effects at any step $t$ requires holding the preceding token prefix and random word fixed across both entries, whereas measuring full-sequence divergence requires branching onto each entry's new prefix after the first differing token. From a systems standpoint, preloaded memory-pool consumption adds negligible CPU latency ($+0.33\%$), but direct per-token cloud-QPU bit consumption (CNY~14.49 per 1,000 tokens) is orders of magnitude too costly for production serving and introduces the cloud provider into the trust boundary. Where a physical quantum entropy source is desired for auditability or defense-in-depth, the economical architecture is periodic cryptographic expansion---seeding a NIST SP 800-90C deterministic random bit generator (DRBG) per session or batch and XOR-combining with local OS CSPRNG so that unpredictability holds whenever either source remains uncompromised.
+
+Four boundaries delimit our claims and define the next discriminating tests. First, all measurements derive from a single 700,000-bit QZ03 batch (below the $10^6$-bit SP 800-90B recommendation) without multi-day or multi-chip replication; independent multi-batch collection paired with a source-independent certification protocol~\cite{li} is required to replace the $\sim 10^{-2}$ statistical estimation bound in~\eqref{eq:compose} with a formal conditional min-entropy guarantee. Second, Theorem~\ref{thm:takagi} applies specifically to midpoint inverse-CDF samplers; serving engines such as vLLM frequently implement Gumbel-max / exponential-race sampling (drawing one uniform per candidate token), whose bias-transfer law remains to be derived and benchmarked. Third, our live timing covers single-host CPU batch-1 decoding on a 0.5B model with a preloaded pool; GPU serving under batched continuous replenishment would test whether online pool refill introduces tail-latency contention. Fourth, we quantified distributional fidelity rather than downstream task accuracy or human text quality, which require dedicated benchmark evaluation.
+
+\section*{Data, Code, and Reproducibility Availability}
+All raw QZ03 measurement records (20,000 ordered shots with job/worker identifiers removed), archived Toeplitz seeds, extracted bit pools, 1,060-condition Phase~1 grid outputs, 72-request decoder-replay ledgers, plotting scripts, and the self-contained offline verification archive (\code{qrng-replay.zip}) are publicly released at \href{https://github.com/xi-zhao/qrng-llm}{\nolinkurl{github.com/xi-zhao/qrng-llm}}. Exact model-forward replay uses pinned \code{Qwen/Qwen2.5-0.5B-Instruct} commit \nolinkurl{7ae557604adf67be50417f59c2c2f167def9a775} (SHA-256 verified across all seven files; Appendix~\ref{sec:supp_repro}).
+
+\section*{AI-Assistance Disclosure}
+AI coding and writing assistants were used during experimental auditing, Python script refactoring, figure layout verification, and English manuscript drafting. All mathematical derivations, statistical audits, code executions, and empirical claims were independently verified against archived data by the author, who assumes full responsibility for the content of this paper.
+
+\FloatBarrier
+\begin{thebibliography}{99}
+\linespread{1.0}\small\urlstyle{same}
+\setlength{\itemsep}{.15em}\setlength{\parsep}{0pt}
+\bibitem{holtzman} A. Holtzman, J. Buys, L. Du, M. Forbes, and Y. Choi. The Curious Case of Neural Text Degeneration. \emph{International Conference on Learning Representations (ICLR)} (2020). \href{https://arxiv.org/abs/1904.09751}{arXiv:1904.09751}.
+\bibitem{seedhijack} Z. You, X. Yang, Z. Fan, F. Guo, X. Zhou, and X. Lu. Seed Hijacking of LLM Sampling and Quantum Random Number Defense. \href{https://arxiv.org/abs/2605.08313}{arXiv:2605.08313} (2026).
+\bibitem{qrsampler} alchemystack. \code{qr-sampler}. Open-source software. Accessed 15~November 2026. \href{https://github.com/alchemystack/qr-sampler}{\nolinkurl{github.com/alchemystack/qr-sampler}}.
+\bibitem{tamura} K. Tamura and Y. Shikano. Quantum Random Numbers Generated by a Cloud Superconducting Quantum Computer. \emph{International Symposium on Mathematics, Quantum Theory, and Cryptography}, Mathematics for Industry 33, 17--37 (2021). \href{https://doi.org/10.1007/978-981-15-5191-8_6}{doi:10.1007/978-981-15-5191-8\_6}.
+\bibitem{iqm} A. Gnatowski, J. Rudy, T. Niżyński, and K. Święcicki. True Random Number Generators on IQM Spark. \href{https://arxiv.org/abs/2512.09862}{arXiv:2512.09862} (2025).
+\bibitem{li} Y. Li, Y. Fei, W. Wang, X. Meng, H. Wang, Q. Duan, and Z. Ma. Quantum random number generator using a cloud superconducting quantum computer based on source-independent protocol. \emph{Scientific Reports} 11, 23873 (2021). \href{https://doi.org/10.1038/s41598-021-03286-9}{doi:10.1038/s41598-021-03286-9}.
+\bibitem{maqrng} X. Ma, F. Xu, H. Xu, X. Tan, B. Qi, and H.-K. Lo. Postprocessing for quantum random-number generators: Entropy evaluation and randomness extraction. \emph{Physical Review A} 87, 062327 (2013). \href{https://doi.org/10.1103/PhysRevA.87.062327}{doi:10.1103/PhysRevA.87.062327}.
+\bibitem{renner} R. Renner and R. Koenig. Universally composable privacy amplification against quantum adversaries. \emph{Theory of Cryptography Conference (TCC)}, LNCS 3378 (2005). \href{https://arxiv.org/abs/quant-ph/0403133}{arXiv:quant-ph/0403133}.
+\bibitem{heese} R. Heese, M. Wolter, S. M\"{u}cke, L. Franken, and N. Piatkowski. On the effects of biased quantum random numbers on the initialization of artificial neural networks. \emph{Machine Learning} 113, 1189--1217 (2024). \href{https://doi.org/10.1007/s10994-023-06490-y}{doi:10.1007/s10994-023-06490-y}.
+\bibitem{takagi} T. Takagi. A simple example of the continuous function without derivative. \emph{Proceedings of the Physico-Mathematical Society of Japan} 1, 176--177 (1903).
+\bibitem{salem} R. Salem. On some singular monotonic functions which are strictly increasing. \emph{Transactions of the American Mathematical Society} 53, 427--439 (1943). \href{https://doi.org/10.1090/S0002-9947-1943-0007929-6}{doi:10.1090/S0002-9947-1943-0007929-6}.
+\bibitem{hata} M. Hata and M. Yamaguti. The Takagi function and its generalization. \emph{Japan Journal of Applied Mathematics} 1, 183--199 (1984). \href{https://doi.org/10.1007/BF03167867}{doi:10.1007/BF03167867}.
+\bibitem{allaart} P. C. Allaart and K. Kawamura. The Takagi function: a survey. \emph{Real Analysis Exchange} 37(1), 1--54 (2012). \href{https://doi.org/10.14321/realanalexch.37.1.0001}{doi:10.14321/realanalexch.37.1.0001}.
+\bibitem{qwen} Qwen et al. Qwen2.5 Technical Report. \href{https://arxiv.org/abs/2412.15115}{arXiv:2412.15115} (2024; revised 2025).
+\bibitem{tinystories} R. Eldan and Y. Li. TinyStories: How Small Can Language Models Be and Still Speak Coherent English? \href{https://arxiv.org/abs/2305.07759}{arXiv:2305.07759} (2023).
+\bibitem{transformers} T. Wolf, L. Debut, V. Sanh, et al. Transformers: State-of-the-Art Natural Language Processing. \emph{Proceedings of EMNLP 2020: System Demonstrations}, 38--45 (2020). \href{https://doi.org/10.18653/v1/2020.emnlp-demos.6}{doi:10.18653/v1/2020.emnlp-demos.6}.
+\bibitem{nist90b} M. S. Turan, E. Barker, J. Kelsey, K. A. McKay, M. L. Baish, and M. Boyle. Recommendation for the Entropy Sources Used for Random Bit Generation. \emph{NIST Special Publication 800-90B} (2018). \href{https://doi.org/10.6028/NIST.SP.800-90B}{doi:10.6028/NIST.SP.800-90B}.
+\bibitem{wilson} E. B. Wilson. Probable Inference, the Law of Succession, and Statistical Inference. \emph{Journal of the American Statistical Association} 22, 209--212 (1927). \href{https://doi.org/10.1080/01621459.1927.10502953}{doi:10.1080/01621459.1927.10502953}.
+\end{thebibliography}
+
+\clearpage
+\appendix
+\setcounter{figure}{0}
+\setcounter{table}{0}
+\setcounter{equation}{0}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\theHfigure}{supp.\arabic{figure}}
+\renewcommand{\theHtable}{supp.\arabic{table}}
+\renewcommand{\theHequation}{supp.\arabic{equation}}
+\linespread{1.01}\small
+\renewcommand{\arraystretch}{1.00}
+\setlength{\intextsep}{6pt plus 2pt minus 1pt}
+\setlength{\textfloatsep}{7pt plus 2pt minus 1pt}
+\titlespacing*{\section}{0pt}{0.9ex plus .2ex}{.35ex}
+
+\begin{center}{\large\bfseries\sffamily Supplementary Information}\end{center}
+
+\section{Exact Midpoint Cutpoints, Takagi Proof, and Calibration Formulas}
+\label{sec:supp_math}
+
+\paragraph{Integer cutpoints and uniform-word flip rate.}
+In \code{entropy\_source.py}, \code{sample\_indices} selects the smallest candidate index $j$ satisfying $F_j > u(v) = (v + 0.5)/2^w$ (\code{side='right'}), assigning exact ties $u(v)=F_r$ to the next non-empty interval to the right. Writing $a_j = 2^w F_j - 0.5$, the strict inequality $v < a_j$ over integers $v$ is equivalent to $v < \lceil a_j \rceil$ whether or not $a_j$ is an integer. Clipping to $[0, 2^w]$ yields $c_j = \operatorname{clip}(\lceil 2^w F_j - 0.5\rceil, 0, 2^w)$ ($c_{-1}=0$), so $c_{j-1} \le v < c_j$ exactly characterizes selection of token $j$. Across both entries on P0--P5, $\TV(q, p)$ between finite 32-bit and \code{float64} targets ranges from $6.08\times 10^{-11}$ to $2.07\times 10^{-8}$. For two entries assigning intervals $I_t, J_t$ to token $t$, merging all endpoints and sweeping intervals confirms~\eqref{eq:fliprate} independently: fixed vs.\ \code{generate()} ($r=1.1$) yields flip rates of $19.93\%$, $49.29\%$, $28.11\%$, $3.17\%$, $79.66\%$, and $0.01767\%$ on P0--P5 (equal-weight mean $30.0326\%$); setting $r=1.0$ yields $24.7$, $1.0$, $0.2$, $38.7$, $32.7$, and $176.7$~ppm (mean $45.7$~ppm $= 0.00457\%$). The exact two residual disagreements among 36,000 fidelity draws occur at raw word $647{,}938{,}427$ on P5 (ID~5748 vs.\ ID~5534 under both $r=1.1$ and $r=1.0$) and CSPRNG word $2{,}776{,}793{,}304$ on P4 (ID~6439 vs.\ ID~6094 at $r=1.0$).
+
+\paragraph{Proof of Theorem~\ref{thm:takagi} (First-Order Takagi Scaling Law).}
+Write $\pi_r = \tfrac{1}{2} - \delta_r$ for bit position $r \in \{0,\dots,w-1\}$ in~\eqref{eq:m0}, and let $x = k/2^w = \sum_{r=0}^{w-1} b_r 2^{-(r+1)}$. Expanding the product $\prod_{s=0}^{r-1} (\tfrac{1}{2} + (1-2b_s)\delta_s) \cdot (\tfrac{1}{2} + \delta_r)$ to first order in $\delta$ gives
+\begin{equation}
+  F_{\phi}(x) - x = \sum_{r=0}^{w-1} b_r 2^{-r} \left[\delta_r + \sum_{s=0}^{r-1} (1-2b_s)\delta_s\right] + \mathcal{O}(\delta^2).
+\end{equation}
+Collecting the coefficient of each $\delta_j$ ($j \in \{0,\dots,w-1\}$) yields
+\begin{equation}
+  F_{\phi}(x) - x = 2 \sum_{j=0}^{w-1} \delta_j \left[ b_j 2^{-(j+1)} + (1 - 2b_j)\sum_{r=j+1}^{w-1} b_r 2^{-(r+1)} \right] + \mathcal{O}(\delta^2).
+\end{equation}
+Let $t_j = \{2^j x\} = b_j/2 + \sum_{r=j+1}^{w-1} b_r 2^{-(r-j+1)} \in [0,1)$. If $b_j = 0$, then $t_j < \tfrac{1}{2}$ and the bracketed quantity equals $2^{-j} t_j = 2^{-j}\min(t_j, 1-t_j)$. If $b_j = 1$, then $t_j \ge \tfrac{1}{2}$ and the bracketed quantity equals $2^{-j}(\tfrac{1}{2} - (t_j - \tfrac{1}{2})) = 2^{-j}(1 - t_j) = 2^{-j}\min(t_j, 1-t_j)$. Hence the bracket equals $2^{-j} s(2^j x)$ in both cases, giving $F_{\phi}(x) - x = 2\sum_{j=0}^{w-1} \delta_{(\phi+j)\bmod L}\, 2^{-j} s(2^j x) + \mathcal{O}(\delta^2)$. Averaging over uniform phases $\phi \in \{0,\dots,L-1\}$ replaces every $\delta_{(\phi+j)\bmod L}$ by $\bar{\delta}$, proving~\eqref{eq:takagi}. Numerically, at uniform $\delta=0.02$ the linear term matches exact $F$ within $0.001$ across all dyadic points.
+
+\paragraph{Single-parameter IID values, Wilson intervals, and ideal calibration.}
+Evaluating the single-parameter IID Bernoulli reference ($\hat{p}=0.452390476$, fit on tasks 12--20) on P0--P5 yields predicted vs.\ observed top-token shifts (in pp) of $+0.74/+0.88$, $+3.30/+2.69$, $+2.23/+2.59$, $-1.05/-1.44$, $+5.45/+4.91$, and $-1.18/-0.74$ in fixed forward (MAE $0.41$ vs.\ zero-shift $2.21$; $M_0$ yields $+0.77, +3.30, +2.24, -1.05, +5.41, -1.13$, MAE $0.39$) and $+0.52/+0.86$, $+5.19/+3.79$, $+5.72/+7.03$, $-1.05/-1.44$, $+3.66/+4.28$, and $-1.18/-0.74$ in generation step 1 (MAE $0.75$ vs.\ zero-shift $3.02$; $M_0$ yields $+0.51, +5.21, +5.75, -1.05, +3.65, -1.13$, MAE $0.74$). Bonferroni--Wilson intervals use $z = \Phi^{-1}(1-0.05/12)\approx 2.6383$~\cite{wilson}. Ideal pass probability sums $\mathrm{Binomial}(n, q_{\mathrm{top}})$ over all hit counts whose adjusted interval lies wholly in $[-0.03, +0.03]$; expected empirical total variation sums $E[\widehat{\TV}] = \tfrac{1}{2}\sum_{j=0}^{K-1} E\lvert K_j/n - q_j\rvert$ with $K_j \sim \mathrm{Binomial}(n, q_j)$.
+
+\section{Hardware Diagnostics, SP 800-90B Suite, and Corrected NIST STS}
+\label{sec:supp_hw}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.94\linewidth]{figures_en/figS1_hardware_source.pdf}
+\caption{\textbf{QZ03 hardware readout diagnostics (700,000 raw bits).} \textbf{a}, Observed $P(\text{bit}=1)$ across 35 return positions (dashed: 0.5; dotted: batch mean 0.4519). \textbf{b}, Task-level mean $P(\text{bit}=1)$ across 20 jobs, showing the Tasks 1--10 vs.\ 11--20 split boundary. \textbf{c}, All 11 Benjamini--Hochberg-significant intra-shot bit pairs among $\binom{35}{2}=595$ pairs, led by $(20, 33)$ at $r=-0.2053$.}
+\label{fig:source_bias}
+\end{figure}
+
+Tables~\ref{tab:90b} and~\ref{tab:nist} list the complete 10-estimator NIST SP 800-90B non-IID output and the corrected 11-output NIST STS subset (correcting an earlier implementation bug that capped the longest-run test at 49 blocks instead of all 3,448 full 128-bit blocks in 441,344 bits; raw $p$ moved from $5.29\times 10^{-7}$ to $4.73\times 10^{-211}$ and QRNG $p$ from $0.3842$ to $0.2024$, leaving all pass/fail decisions unchanged).
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{minipage}[t]{0.47\linewidth}
+\centering
+\caption{\textbf{NIST SP 800-90B non-IID min-entropy estimators (bit/bit) on 700,000 raw QZ03 bits.}}
+\label{tab:90b}
+\input{generated_en/tab_90b.tex}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.50\linewidth}
+\centering
+\caption{\textbf{Corrected 9-family (11-output) NIST STS subset on 441,344 bits.}}
+\label{tab:nist}
+\input{generated_en/tab_nist.tex}
+\end{minipage}
+\end{table}
+
+\section{Extended Intervals, Cross-Window Sensitivity, and Matched Task Groups}
+\label{sec:supp_sens}
+
+Table~\ref{tab:intervals} lists all 36 Bonferroni--Wilson intervals across both decoder entries. Pairing every 2,000-word raw window with every prompt ($6\times 6=36$ combinations, reusing words), the IID bias reference matches the observed shift sign in $36/36$ fixed-forward pairings and $35/36$ generation-step-1 pairings (sole exception: generation-step-1 P0 paired with window~1, predicted $+0.52\pp$, observed $-0.24\pp$); on P3 and P5, top-token hit indicators are word-for-word identical across both entries within their assigned windows. Across all 36 fixed-forward cross-window pairings, raw bits yield larger maximum CDF error than both QRNG and CSPRNG. Because Toeplitz extraction compresses bit counts, equal-word windows in Table~\ref{tab:cdf} span different job indices (e.g., P5 raw spans tasks 10--11 while P5 QRNG spans tasks 15--18). Grouping the 20 jobs into five contiguous 4-job blocks (4,375 raw words vs.\ 2,760 extracted words per block, reused across P0--P5), raw bits exhibit larger maximum CDF error than matched-block QRNG in $30/30$ combinations per entry. On P2 generation step 1, stratifying all 21,875 raw words in the full batch by starting position (625 words/stratum) gives hit rates from $69.44\%$ (pos~30) to $89.28\%$ (pos~18), and the five 4-job blocks show consistent shifts of $+5.90\pp$ to $+6.70\pp$ (full-batch descriptive range including fit tasks, separate from the formal P2 window CI $[+4.46, +9.41]\pp$).
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{0.88}
+\caption{\textbf{All 36 top-token shifts and 95\% Bonferroni--Wilson intervals (percentage points) under the IID binomial model.} Evaluated on unrounded endpoints against $\pm 3\pp$: 17 intervals lie wholly inside, 18 straddle the margin, and 1 (P2 raw, generation step 1) lies wholly outside.}
+\label{tab:intervals}
+\input{generated_en/tab_intervals.tex}
+\end{table}
+
+\section{Offline Verification and Full Model Replay}
+\label{sec:supp_repro}
+
+The public repository (\href{https://github.com/xi-zhao/qrng-llm}{\nolinkurl{github.com/xi-zhao/qrng-llm}}) and bundled archive \code{paper/qrng-replay.zip} include all 20,000 ordered QZ03 shots (job/worker IDs stripped; SHA-256 \nolinkurl{476709f5f93f...}), archived Toeplitz seeds, extracted pools (403,200 bits consumed across 12,000 fidelity, 24 warmup, and 576 formal draws; 38,400 bits remaining), Phase~1 grid and entropy outputs, and manifest hashes (\code{data/engineering/run-20261115/manifest.json}, \code{analysis-20261115/manifest.json}). Historical field \code{certified\_rate} in \code{evidence/entropy.json} stores the working SP 800-90B estimate $0.692990$ used to set $m_{\mathrm{out}}=4{,}416$. Statistical verification, figure/table regeneration, and full model replay (requiring pinned \href{https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/tree/7ae557604adf67be50417f59c2c2f167def9a775}{\code{Qwen2.5-0.5B-Instruct}} commit \nolinkurl{7ae557604adf67be50417f59c2c2f167def9a775}, SHA-256 verified against \code{metadata.json}) run via:
+\vspace{-0.4em}{\scriptsize\begin{verbatim}
+python3 -B code/engineering.py verify && python3 -B code/revision_checks.py
+python3 -B code/build_alphaxiv_assets.py
+python3 -B code/replay_decoder.py && python3 -B code/revision_checks.py --model model/qwen2.5-0.5b-instruct
+\end{verbatim}}
+\end{document}

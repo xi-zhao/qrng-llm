@@ -1,0 +1,111 @@
+{
+  "performance": {
+    "native": {
+      "requests": 24,
+      "tokens": 576,
+      "total_seconds": 36.28520862496225,
+      "median_seconds": 1.5205987079971237,
+      "p95_seconds": 1.5855250339023768,
+      "median_ttft_seconds": 0.1487200834963005,
+      "aggregate_tokens_per_second": 15.874236963977198
+    },
+    "CSPRNG": {
+      "requests": 24,
+      "tokens": 576,
+      "total_seconds": 35.25698862498393,
+      "median_seconds": 1.4712214164901525,
+      "p95_seconds": 1.5353286704965283,
+      "median_ttft_seconds": 0.14602556249883492,
+      "aggregate_tokens_per_second": 16.337186539857598,
+      "sampler_fraction": 0.21467140877048313,
+      "bits_per_token": 32.0
+    },
+    "QRNG": {
+      "requests": 24,
+      "tokens": 576,
+      "total_seconds": 35.36416846112115,
+      "median_seconds": 1.4740343960147584,
+      "p95_seconds": 1.510477617016295,
+      "median_ttft_seconds": 0.1469829164998373,
+      "aggregate_tokens_per_second": 16.28767266599937,
+      "sampler_fraction": 0.21388008875864514,
+      "bits_per_token": 32.0
+    },
+    "QRNG/CSPRNG": {
+      "mean_paired_latency_ratio": 1.0033315343210785,
+      "ci95": [
+        0.9960377728337366,
+        1.0112087391160482
+      ],
+      "blocks": 24
+    },
+    "CSPRNG/native": {
+      "mean_paired_latency_ratio": 0.9724406983320174,
+      "ci95": [
+        0.9594562756771208,
+        0.9863893464115725
+      ],
+      "blocks": 24
+    },
+    "QRNG/native": {
+      "mean_paired_latency_ratio": 0.975248498282148,
+      "ci95": [
+        0.9666337587878193,
+        0.9863859494340711
+      ],
+      "blocks": 24
+    }
+  },
+  "quality_within_margin": {
+    "raw": 2,
+    "QRNG": 4,
+    "CSPRNG": 4
+  },
+  "extraction": {
+    "raw_read_seconds": 0.017465459008235484,
+    "extraction_seconds": 0.026688917016144842,
+    "pool_load_seconds": 0.001611457992112264,
+    "convolution_rounding_error": 9.094947017729282e-13,
+    "matches_archived_output": true,
+    "raw_bits": 700000,
+    "extracted_bits": 441600,
+    "model_load_seconds": 1.645463208988076,
+    "encoding_seconds": 0.0011747920070774853
+  },
+  "exhaustion": {
+    "raised": true,
+    "unchanged": true,
+    "message": "QRNG: requested 32 bits; 0 remain"
+  },
+  "final_sources": {
+    "raw": {
+      "name": "raw",
+      "width": 32,
+      "capacity_bits": 700000,
+      "consumed_bits": 384000,
+      "remaining_bits": 316000,
+      "remaining_draws": 9875,
+      "tail_bits": 0,
+      "draws": 12000,
+      "binary_content_sha256": "c6f2a77c0a9565a35ce50bfef4217d836d28f7698271efd17ce2929a89133b16"
+    },
+    "QRNG": {
+      "name": "QRNG",
+      "width": 32,
+      "capacity_bits": 441600,
+      "consumed_bits": 403200,
+      "remaining_bits": 38400,
+      "remaining_draws": 1200,
+      "tail_bits": 0,
+      "draws": 12600,
+      "binary_content_sha256": "e7eb5c78d3f9581758d5e4573c467d7cebe6cd004fd0186e6807b513ffc369a2"
+    },
+    "CSPRNG": {
+      "name": "CSPRNG",
+      "width": 32,
+      "draws": 12600,
+      "consumed_bits": 403200
+    }
+  },
+  "total_run_seconds": 114.9386946670129
+}

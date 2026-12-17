@@ -1,0 +1,308 @@
+{
+  "raw_bits": 700000,
+  "extracted_bits": 441600,
+  "tests_bits": 441344,
+  "raw_ones_fraction": 0.4519228571428571,
+  "extracted_ones_fraction": 0.5005932971014493,
+  "bit_positions": [
+    {
+      "position": 0,
+      "p1": 0.4686
+    },
+    {
+      "position": 1,
+      "p1": 0.47825
+    },
+    {
+      "position": 2,
+      "p1": 0.49655
+    },
+    {
+      "position": 3,
+      "p1": 0.46555
+    },
+    {
+      "position": 4,
+      "p1": 0.4796
+    },
+    {
+      "position": 5,
+      "p1": 0.48175
+    },
+    {
+      "position": 6,
+      "p1": 0.4719
+    },
+    {
+      "position": 7,
+      "p1": 0.468
+    },
+    {
+      "position": 8,
+      "p1": 0.47905
+    },
+    {
+      "position": 9,
+      "p1": 0.36995
+    },
+    {
+      "position": 10,
+      "p1": 0.47525
+    },
+    {
+      "position": 11,
+      "p1": 0.483
+    },
+    {
+      "position": 12,
+      "p1": 0.49005
+    },
+    {
+      "position": 13,
+      "p1": 0.48775
+    },
+    {
+      "position": 14,
+      "p1": 0.20725
+    },
+    {
+      "position": 15,
+      "p1": 0.47425
+    },
+    {
+      "position": 16,
+      "p1": 0.47595
+    },
+    {
+      "position": 17,
+      "p1": 0.47665
+    },
+    {
+      "position": 18,
+      "p1": 0.1789
+    },
+    {
+      "position": 19,
+      "p1": 0.4575
+    },
+    {
+      "position": 20,
+      "p1": 0.3457
+    },
+    {
+      "position": 21,
+      "p1": 0.50525
+    },
+    {
+      "position": 22,
+      "p1": 0.4572
+    },
+    {
+      "position": 23,
+      "p1": 0.4703
+    },
+    {
+      "position": 24,
+      "p1": 0.47805
+    },
+    {
+      "position": 25,
+      "p1": 0.38645
+    },
+    {
+      "position": 26,
+      "p1": 0.48235
+    },
+    {
+      "position": 27,
+      "p1": 0.48875
+    },
+    {
+      "position": 28,
+      "p1": 0.4928
+    },
+    {
+      "position": 29,
+      "p1": 0.4766
+    },
+    {
+      "position": 30,
+      "p1": 0.47815
+    },
+    {
+      "position": 31,
+      "p1": 0.48495
+    },
+    {
+      "position": 32,
+      "p1": 0.47435
+    },
+    {
+      "position": 33,
+      "p1": 0.47395
+    },
+    {
+      "position": 34,
+      "p1": 0.4567
+    }
+  ],
+  "task_bias": [
+    {
+      "task": 1,
+      "p1": 0.4501142857142857
+    },
+    {
+      "task": 2,
+      "p1": 0.4575714285714286
+    },
+    {
+      "task": 3,
+      "p1": 0.45294285714285715
+    },
+    {
+      "task": 4,
+      "p1": 0.45254285714285714
+    },
+    {
+      "task": 5,
+      "p1": 0.45174285714285717
+    },
+    {
+      "task": 6,
+      "p1": 0.44611428571428574
+    },
+    {
+      "task": 7,
+      "p1": 0.45177142857142855
+    },
+    {
+      "task": 8,
+      "p1": 0.4495142857142857
+    },
+    {
+      "task": 9,
+      "p1": 0.4481142857142857
+    },
+    {
+      "task": 10,
+      "p1": 0.45571428571428574
+    },
+    {
+      "task": 11,
+      "p1": 0.4508
+    },
+    {
+      "task": 12,
+      "p1": 0.44948571428571427
+    },
+    {
+      "task": 13,
+      "p1": 0.44794285714285714
+    },
+    {
+      "task": 14,
+      "p1": 0.4496
+    },
+    {
+      "task": 15,
+      "p1": 0.45362857142857144
+    },
+    {
+      "task": 16,
+      "p1": 0.4573714285714286
+    },
+    {
+      "task": 17,
+      "p1": 0.45154285714285713
+    },
+    {
+      "task": 18,
+      "p1": 0.4548857142857143
+    },
+    {
+      "task": 19,
+      "p1": 0.4568857142857143
+    },
+    {
+      "task": 20,
+      "p1": 0.45017142857142856
+    }
+  ],
+  "nist": {
+    "raw": {
+      "frequency_monobit": 0.0,
+      "block_frequency_M128": 0.0,
+      "runs": 0.0,
+      "longest_run_ones": 4.73362356270557e-211,
+      "binary_matrix_rank": 0.048511496555052304,
+      "dft_spectral": 6.618525865565026e-41,
+      "cusum_forward": 0.0,
+      "cusum_backward": 0.0,
+      "serial_1": 3.2353572827546206e-65,
+      "serial_2": 0.45138398545791847,
+      "approx_entropy_m10": 0.0
+    },
+    "QRNG": {
+      "frequency_monobit": 0.4232485553278553,
+      "block_frequency_M128": 0.5925200363635642,
+      "runs": 0.6031644570542052,
+      "longest_run_ones": 0.20240720312218038,
+      "binary_matrix_rank": 0.2374849924969011,
+      "dft_spectral": 0.6624758860219598,
+      "cusum_forward": 0.6296870139799973,
+      "cusum_backward": 0.39179998215580025,
+      "serial_1": 0.9262398848093467,
+      "serial_2": 0.8559696751835821,
+      "approx_entropy_m10": 0.5543828691757301
+    }
+  },
+  "nist_not_rejected": {
+    "raw": 2,
+    "QRNG": 11
+  },
+  "longest_run_correction": {
+    "old_blocks": 49,
+    "new_blocks": 3448,
+    "old_raw": 5.286283917392968e-07,
+    "old_extracted": 0.3842441114700025,
+    "new_raw": 4.73362356270557e-211,
+    "new_extracted": 0.20240720312218038
+  },
+  "windows": [
+    {
+      "window": "all_20_tasks",
+      "created": "2026-11-07T16:04:59",
+      "completed": "2026-11-07T16:07:38",
+      "seconds": 159.0,
+      "raw_bits": 700000,
+      "extracted_bits": 441600,
+      "raw_bits_per_second": 4402.5157232704405,
+      "extracted_bits_per_second": 2777.3584905660377,
+      "draws16_per_second": 173.58490566037736,
+      "draws32_per_second": 86.79245283018868
+    },
+    {
+      "window": "tasks_2_to_20",
+      "created": "2026-11-07T16:07:01",
+      "completed": "2026-11-07T16:07:38",
+      "seconds": 37.0,
+      "raw_bits": 665000,
+      "extracted_bits": 419520,
+      "raw_bits_per_second": 17972.972972972973,
+      "extracted_bits_per_second": 11338.378378378378,
+      "draws16_per_second": 708.6486486486486,
+      "draws32_per_second": 354.3243243243243
+    }
+  ],
+  "currency": "CNY",
+  "historical_cost": 200,
+  "cny_per_mbit": 452.8985507246377,
+  "cny_per_1000_tokens_16": 7.246376811594203,
+  "cny_per_1000_tokens_32": 14.492753623188406,
+  "input_hashes": {
+    "raw": "421d5499a5e1fcb2c3f0fe5afe1891d603df1ea3a7a49d2d88232a8645c7a5c3",
+    "extracted": "02135c192b978e784cd3c7c63594d4a9c74f59ca35f4f0c02867e9d93532ab4b",
+    "historical_reextract": "8df65bd67d2e15f1f24387af79ec6458f6956db492c76239616a4ae7cd7c9dad"
+  },
+  "diagnostic_code_sha256": "b7aeb99c2167b803dbb8e756493dc614697fb7228329e7ab8cfeb5bb288965c5"
+}

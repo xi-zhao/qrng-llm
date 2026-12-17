@@ -1,0 +1,41 @@
+{
+ "n_in": 7000,
+ "m_out": 4416,
+ "rate": 0.6308571428571429,
+ "nblocks": 100,
+ "out_bits": 441600,
+ "ones_frac_ext": 0.5005932971014493,
+ "seed_bits": 11415,
+ "seed_source": "os.urandom, archived",
+ "tests_len": 441344,
+ "nist_raw": {
+  "frequency_monobit": 0.0,
+  "block_frequency_M128": 0.0,
+  "runs": 0.0,
+  "longest_run_ones": 5.286283917392968e-07,
+  "binary_matrix_rank": 0.048511496555052304,
+  "dft_spectral": 6.618525865565026e-41,
+  "cusum_forward": 0.0,
+  "cusum_backward": 0.0,
+  "serial_1": 3.2353572827546206e-65,
+  "serial_2": 0.45138398545791847,
+  "approx_entropy_m10": 0.0
+ },
+ "nist_ext": {
+  "frequency_monobit": 0.4232485553278553,
+  "block_frequency_M128": 0.5925200363635642,
+  "runs": 0.6031644570542052,
+  "longest_run_ones": 0.3842441114700025,
+  "binary_matrix_rank": 0.2374849924969011,
+  "dft_spectral": 0.6624758860219598,
+  "cusum_forward": 0.6296870139799973,
+  "cusum_backward": 0.39179998215580025,
+  "serial_1": 0.9262398848093467,
+  "serial_2": 0.8559696751835821,
+  "approx_entropy_m10": 0.5543828691757301
+ },
+ "nist_raw_pass": 2,
+ "nist_ext_pass": 11,
+ "nist_total": 11,
+ "uniforms16": 27600
+}

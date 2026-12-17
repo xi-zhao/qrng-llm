@@ -1,0 +1,9 @@
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Decoding path & Median latency (s) & P95 latency (s) & Median TTFT (ms) & Throughput (tok/s) \\
+\midrule
+Native (\texttt{float32}) & 1.521 & 1.586 & 148.7 & 15.87 \\
+OS CSPRNG (32-bit) & 1.471 & 1.535 & 146.0 & 16.34 \\
+QRNG pool (32-bit) & 1.474 & 1.510 & 147.0 & 16.29 \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,68 @@
+{
+  "started_utc": "2026-11-15T09:29:50.437144+00:00",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "processor": "Apple M3 Pro",
+  "backend": "Transformers generate + supported LogitsProcessor",
+  "device": "cpu",
+  "dtype": "float32",
+  "threads": 4,
+  "interop_threads": 1,
+  "attention": "sdpa",
+  "width": 32,
+  "temperature": 1.0,
+  "top_p": 0.9,
+  "steps": 24,
+  "repeats": 4,
+  "prompt_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "draws_per_prompt": 2000,
+  "dependencies": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "torch": "2.15.0",
+    "transformers": "5.22.2",
+    "tokenizers": "0.23.3",
+    "safetensors": "0.8.0"
+  },
+  "input_hashes": {
+    "raw": "421d5499a5e1fcb2c3f0fe5afe1891d603df1ea3a7a49d2d88232a8645c7a5c3",
+    "prompts": "da9efc5d0675c1ab996474bbb014ce3dcaa82dc4b3787d3259037c8acf09823b",
+    "protocol": "4f0c669ab1e1411ba166b2d0b5ac2c1f9bf920af6997e7db448812f3f54c5071"
+  },
+  "code_hashes": {
+    "analyze_qrng.py": "8052604a482cbcdab1b6ff283da8e26eb9937f23ec0e8bb0f1609a7d32d6a455",
+    "qrng_payload.py": "e8ea9fcddc4d963eac4f5b82ccc685ba6649e9c0780bdf9c3bb3ad046b76bcef",
+    "hf_adapter.py": "00ab267fb01955db25afbe47ef9144c55fc989fa4d1cc338ba61695043d78fe8",
+    "qfull.py": "d6148f91bd9aa458b8be4369667ca1a724692158add4ff532ed8c5ac3052d9cb",
+    "throughput.py": "0b7a73be61c8b5c5a82155e7e97c84b01529e709784b3428e2ebe620bb3eca96",
+    "pilot_noise_transfer_oos.py": "2bfccf0b6b74061526026e6423e409429b0dc04c98086eceb8baae05da3aae25",
+    "entropy_source.py": "afa550cf9693d21b6c11c920f462b0b0aa481c63109e526fb77c2a822a8c8a4b",
+    "phase1_sequences.py": "95795d1830d01dbdf472bcef6a5b2675b4a9650322aeb8fc45c87847a5966e56",
+    "attack.py": "5bcdb3ef1f40a0b3cefe2509f98c3c11214950015ac806b7e26a855c2c337fbb",
+    "model.py": "86ab29b79396e275208ef020ae1095312150c9ed2055bf13155746e522c99b0e",
+    "pilot_noise_transfer.py": "64ee25f467fec54148678e6ad5644cbedc72208f8e355708c3732617eaff53df",
+    "phase1_reextract.py": "b92e0c30cb72058c47ccb88cec4a1a0eab860f6fde36f6d939f9f5ead81cdaa1",
+    "phase1_entropy.py": "2346d1a9465cb367273846ab35d9256f1c7f8d0cfbe591e503550b230d73c65c",
+    "figures.py": "e79bd9a0aa69ce524d94fc34736b84cbcda3f3eb8f47f3a859d1f42efc0d2c12",
+    "nist_sts.py": "9f089b86ab629d25340f8f9dc03fd564b28d7d6e4a3ac0a636d11c5bbc6c1251",
+    "engineering.py": "b67d27c29825ec8d64885f0b260f0af8765e84ce8930bf6f6c37c71c5c77d2c4",
+    "qsample.py": "49e04ff949479e0aa68f4efb8eff2d04aa48902a5a8f6b60f3e5345e98034fda",
+    "phase1_transfer.py": "0fa0050282a1c05f58febb601ced8722941c522e58a7b2e1e69d463b292b9329",
+    "qpu_head.py": "79d4ac3cdc9709c1c83204902718e33f4ff68e3c615bb8bdf14df33b0f5649fa"
+  },
+  "model_hashes": {
+    "model.safetensors": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+    "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+    "config.json": "18e18afcaccafade98daf13a54092927904649e1dd4eba8299ab717d5d94ff45",
+    "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "generation_config.json": "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6",
+    "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+    "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+  }
+}

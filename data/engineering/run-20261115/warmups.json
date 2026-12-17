@@ -1,0 +1,436 @@
+[
+  {
+    "tokens": [
+      419,
+      374,
+      264,
+      6233,
+      1803,
+      11,
+      432,
+      594,
+      3330,
+      773,
+      7722,
+      0,
+      4710,
+      42,
+      22814,
+      572,
+      1602,
+      12035,
+      323,
+      2684,
+      1119,
+      279,
+      1803,
+      1290
+    ],
+    "text": " this is a beautiful car, it's looking so fresh! \n\nKitty was very excited and got into the car right",
+    "seconds": 1.5098386249737814,
+    "ttft_seconds": 0.15018549998058006,
+    "tokens_per_second": 15.895738526636755,
+    "input_tokens": 15,
+    "sampler_seconds": null,
+    "trace": null,
+    "source_before": null,
+    "source_after": null,
+    "path": "native"
+  },
+  {
+    "tokens": [
+      419,
+      374,
+      5008,
+      501,
+      8958,
+      1988,
+      66181,
+      2581,
+      1053,
+      4113,
+      1182,
+      382,
+      7941,
+      3207,
+      944,
+      1977,
+      1576,
+      1340,
+      2130,
+      563,
+      4950,
+      508,
+      32,
+      60
+    ],
+    "text": " this is quite new!\" But Kitty never said anything back.\n\nShe didn't say because she_______. [A]",
+    "seconds": 1.4554317079891916,
+    "ttft_seconds": 0.14920524999615736,
+    "tokens_per_second": 16.48995268431944,
+    "input_tokens": 15,
+    "sampler_seconds": 0.3123763329349458,
+    "trace": [
+      {
+        "token": 419,
+        "probability": 0.14781839960629065,
+        "top_token": false,
+        "candidates": 25
+      },
+      {
+        "token": 374,
+        "probability": 0.7480330046902824,
+        "top_token": true,
+        "candidates": 9
+      },
+      {
+        "token": 5008,
+        "probability": 0.013770215665961455,
+        "top_token": false,
+        "candidates": 37
+      },
+      {
+        "token": 501,
+        "probability": 0.02291451740828978,
+        "top_token": false,
+        "candidates": 50
+      },
+      {
+        "token": 8958,
+        "probability": 0.1265028918837934,
+        "top_token": false,
+        "candidates": 17
+      },
+      {
+        "token": 1988,
+        "probability": 0.037266524945127395,
+        "top_token": false,
+        "candidates": 335
+      },
+      {
+        "token": 66181,
+        "probability": 0.21728261956764386,
+        "top_token": false,
+        "candidates": 156
+      },
+      {
+        "token": 2581,
+        "probability": 0.004488379085103392,
+        "top_token": false,
+        "candidates": 108
+      },
+      {
+        "token": 1053,
+        "probability": 0.012357384534651936,
+        "top_token": false,
+        "candidates": 133
+      },
+      {
+        "token": 4113,
+        "probability": 0.7579280762187058,
+        "top_token": true,
+        "candidates": 2
+      },
+      {
+        "token": 1182,
+        "probability": 0.3097085438830399,
+        "top_token": true,
+        "candidates": 14
+      },
+      {
+        "token": 382,
+        "probability": 0.1094733908123232,
+        "top_token": false,
+        "candidates": 12
+      },
+      {
+        "token": 7941,
+        "probability": 0.004878198030081217,
+        "top_token": false,
+        "candidates": 336
+      },
+      {
+        "token": 3207,
+        "probability": 0.04049643962280229,
+        "top_token": false,
+        "candidates": 186
+      },
+      {
+        "token": 944,
+        "probability": 1.0,
+        "top_token": true,
+        "candidates": 1
+      },
+      {
+        "token": 1977,
+        "probability": 0.033871927642204765,
+        "top_token": false,
+        "candidates": 42
+      },
+      {
+        "token": 1576,
+        "probability": 0.010441043745800264,
+        "top_token": false,
+        "candidates": 20
+      },
+      {
+        "token": 1340,
+        "probability": 0.44465133350520564,
+        "top_token": true,
+        "candidates": 34
+      },
+      {
+        "token": 2130,
+        "probability": 0.00964634118314957,
+        "top_token": false,
+        "candidates": 45
+      },
+      {
+        "token": 563,
+        "probability": 0.6875729782724704,
+        "top_token": true,
+        "candidates": 8
+      },
+      {
+        "token": 4950,
+        "probability": 0.6592185415286265,
+        "top_token": true,
+        "candidates": 57
+      },
+      {
+        "token": 508,
+        "probability": 0.3768038526609836,
+        "top_token": true,
+        "candidates": 67
+      },
+      {
+        "token": 32,
+        "probability": 0.038849957303021196,
+        "top_token": false,
+        "candidates": 5
+      },
+      {
+        "token": 60,
+        "probability": 1.0,
+        "top_token": true,
+        "candidates": 1
+      }
+    ],
+    "source_before": {
+      "name": "CSPRNG",
+      "width": 32,
+      "draws": 12000,
+      "consumed_bits": 384000
+    },
+    "source_after": {
+      "name": "CSPRNG",
+      "width": 32,
+      "draws": 12024,
+      "consumed_bits": 384768
+    },
+    "path": "CSPRNG"
+  },
+  {
+    "tokens": [
+      419,
+      374,
+      2167,
+      7010,
+      0,
+      10696,
+      358,
+      1184,
+      311,
+      1191,
+      7274,
+      911,
+      11833,
+      825,
+      2217,
+      42,
+      22814,
+      1083,
+      4829,
+      264,
+      1992,
+      304,
+      1059,
+      6335
+    ],
+    "text": " this is really cool! Maybe I need to start thinking about buying one.\"\n\nKitty also wanted a place in her club",
+    "seconds": 1.4696182920015417,
+    "ttft_seconds": 0.14520983400871046,
+    "tokens_per_second": 16.33077114691685,
+    "input_tokens": 15,
+    "sampler_seconds": 0.31504554202547297,
+    "trace": [
+      {
+        "token": 419,
+        "probability": 0.14781839960629065,
+        "top_token": false,
+        "candidates": 25
+      },
+      {
+        "token": 374,
+        "probability": 0.7480330046902824,
+        "top_token": true,
+        "candidates": 9
+      },
+      {
+        "token": 2167,
+        "probability": 0.10546131407345725,
+        "top_token": false,
+        "candidates": 37
+      },
+      {
+        "token": 7010,
+        "probability": 0.2518709205836184,
+        "top_token": false,
+        "candidates": 36
+      },
+      {
+        "token": 0,
+        "probability": 0.23797285300976298,
+        "top_token": false,
+        "candidates": 9
+      },
+      {
+        "token": 10696,
+        "probability": 0.010075980528704037,
+        "top_token": false,
+        "candidates": 53
+      },
+      {
+        "token": 358,
+        "probability": 0.2952724930361766,
+        "top_token": true,
+        "candidates": 17
+      },
+      {
+        "token": 1184,
+        "probability": 0.02012508327149909,
+        "top_token": false,
+        "candidates": 6
+      },
+      {
+        "token": 311,
+        "probability": 0.7201158726694227,
+        "top_token": true,
+        "candidates": 3
+      },
+      {
+        "token": 1191,
+        "probability": 0.018215564710186247,
+        "top_token": false,
+        "candidates": 61
+      },
+      {
+        "token": 7274,
+        "probability": 0.027717778660969302,
+        "top_token": false,
+        "candidates": 74
+      },
+      {
+        "token": 911,
+        "probability": 0.9404472381592218,
+        "top_token": true,
+        "candidates": 2
+      },
+      {
+        "token": 11833,
+        "probability": 0.43939870657166646,
+        "top_token": true,
+        "candidates": 40
+      },
+      {
+        "token": 825,
+        "probability": 0.5271925022178965,
+        "top_token": true,
+        "candidates": 4
+      },
+      {
+        "token": 2217,
+        "probability": 0.03470296366961229,
+        "top_token": false,
+        "candidates": 15
+      },
+      {
+        "token": 42,
+        "probability": 0.4612678845691422,
+        "top_token": true,
+        "candidates": 160
+      },
+      {
+        "token": 22814,
+        "probability": 1.0,
+        "top_token": true,
+        "candidates": 1
+      },
+      {
+        "token": 1083,
+        "probability": 0.003640514598276873,
+        "top_token": false,
+        "candidates": 178
+      },
+      {
+        "token": 4829,
+        "probability": 0.016168161593605714,
+        "top_token": false,
+        "candidates": 88
+      },
+      {
+        "token": 264,
+        "probability": 0.5443281813009929,
+        "top_token": true,
+        "candidates": 5
+      },
+      {
+        "token": 1992,
+        "probability": 0.010962704715332306,
+        "top_token": false,
+        "candidates": 232
+      },
+      {
+        "token": 304,
+        "probability": 0.06419319119647957,
+        "top_token": false,
+        "candidates": 9
+      },
+      {
+        "token": 1059,
+        "probability": 0.1396903166665845,
+        "top_token": false,
+        "candidates": 184
+      },
+      {
+        "token": 6335,
+        "probability": 0.010183985484182386,
+        "top_token": false,
+        "candidates": 577
+      }
+    ],
+    "source_before": {
+      "name": "QRNG",
+      "width": 32,
+      "capacity_bits": 441600,
+      "consumed_bits": 384000,
+      "remaining_bits": 57600,
+      "remaining_draws": 1800,
+      "tail_bits": 0,
+      "draws": 12000,
+      "binary_content_sha256": "e7eb5c78d3f9581758d5e4573c467d7cebe6cd004fd0186e6807b513ffc369a2"
+    },
+    "source_after": {
+      "name": "QRNG",
+      "width": 32,
+      "capacity_bits": 441600,
+      "consumed_bits": 384768,
+      "remaining_bits": 56832,
+      "remaining_draws": 1776,
+      "tail_bits": 0,
+      "draws": 12024,
+      "binary_content_sha256": "e7eb5c78d3f9581758d5e4573c467d7cebe6cd004fd0186e6807b513ffc369a2"
+    },
+    "path": "QRNG"
+  }
+]

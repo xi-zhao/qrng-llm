@@ -1,0 +1,947 @@
+{
+  "inputs": [
+    "data/qz03_qrng_raw.json",
+    "data/engineering/run-20261115",
+    "data/engineering/decoder-replay-20261123.json"
+  ],
+  "iid_bernoulli": {
+    "method": "Post hoc; word bits IID Bernoulli(p_one), not a hardware model. Both entries reuse the same words.",
+    "ranges": "Zero-based and half-open except for explicitly one-based inclusive task numbers.",
+    "fit": {
+      "tasks_one_based_inclusive": [
+        12,
+        20
+      ],
+      "raw_bit_range": [
+        385000,
+        700000
+      ],
+      "bits": 315000,
+      "ones": 142503,
+      "p_one": 0.4523904761904762,
+      "fidelity_raw_word_range": [
+        0,
+        12000
+      ],
+      "fidelity_raw_bit_range": [
+        0,
+        384000
+      ],
+      "fidelity_raw_words": 12000,
+      "overlap_bits": 0
+    },
+    "draws_per_prompt": 2000,
+    "by_entry": {
+      "fixed": [
+        {
+          "prompt_index": 0,
+          "top_token_id": 498,
+          "word_interval": [
+            2086457905,
+            2901146499
+          ],
+          "finite_top_probability": 0.18968446971848607,
+          "iid_top_probability": 0.19709224972355532,
+          "raw_hits": 397,
+          "iid_shift_pp": 0.7407780005069253,
+          "raw_shift_pp": 0.8815530281513939
+        },
+        {
+          "prompt_index": 1,
+          "top_token_id": 264,
+          "word_interval": [
+            0,
+            3790890975
+          ],
+          "finite_top_probability": 0.8826355857308954,
+          "iid_top_probability": 0.9156358707647287,
+          "raw_hits": 1819,
+          "iid_shift_pp": 3.3000285033833343,
+          "raw_shift_pp": 2.6864414269104575
+        },
+        {
+          "prompt_index": 2,
+          "top_token_id": 264,
+          "word_interval": [
+            0,
+            4011883903
+          ],
+          "finite_top_probability": 0.9340895114000887,
+          "iid_top_probability": 0.9563482972911558,
+          "raw_hits": 1920,
+          "iid_shift_pp": 2.225878589106711,
+          "raw_shift_pp": 2.5910488599911297
+        },
+        {
+          "prompt_index": 3,
+          "top_token_id": 47290,
+          "word_interval": [
+            2923957536,
+            3185340349
+          ],
+          "finite_top_probability": 0.06085792859084904,
+          "iid_top_probability": 0.05036670660830245,
+          "raw_hits": 93,
+          "iid_shift_pp": -1.0491221982546595,
+          "raw_shift_pp": -1.4357928590849043
+        },
+        {
+          "prompt_index": 4,
+          "top_token_id": 572,
+          "word_interval": [
+            11545440,
+            1151437891
+          ],
+          "finite_top_probability": 0.26540189306251705,
+          "iid_top_probability": 0.3199406494988835,
+          "raw_hits": 629,
+          "iid_shift_pp": 5.453875643636646,
+          "raw_shift_pp": 4.9098106937482955
+        },
+        {
+          "prompt_index": 5,
+          "top_token_id": 47290,
+          "word_interval": [
+            2627045472,
+            3174374428
+          ],
+          "finite_top_probability": 0.1274349531158805,
+          "iid_top_probability": 0.11560406313149774,
+          "raw_hits": 240,
+          "iid_shift_pp": -1.1830889984382753,
+          "raw_shift_pp": -0.7434953115880494
+        }
+      ],
+      "generate": [
+        {
+          "prompt_index": 0,
+          "top_token_id": 498,
+          "word_interval": [
+            2020058398,
+            2859245328
+          ],
+          "finite_top_probability": 0.19538843305781484,
+          "iid_top_probability": 0.20060142330751718,
+          "raw_hits": 408,
+          "iid_shift_pp": 0.5212990249702343,
+          "raw_shift_pp": 0.861156694218515
+        },
+        {
+          "prompt_index": 1,
+          "top_token_id": 264,
+          "word_interval": [
+            0,
+            2177887430
+          ],
+          "finite_top_probability": 0.5070789321325719,
+          "iid_top_probability": 0.5590174669714895,
+          "raw_hits": 1090,
+          "iid_shift_pp": 5.193853483891752,
+          "raw_shift_pp": 3.7921067867428104
+        },
+        {
+          "prompt_index": 2,
+          "top_token_id": 264,
+          "word_interval": [
+            0,
+            3013699342
+          ],
+          "finite_top_probability": 0.7016815575771034,
+          "iid_top_probability": 0.75888456296046,
+          "raw_hits": 1544,
+          "iid_shift_pp": 5.720300538335666,
+          "raw_shift_pp": 7.031844242289664
+        },
+        {
+          "prompt_index": 3,
+          "top_token_id": 47290,
+          "word_interval": [
+            2923640428,
+            3185084385
+          ],
+          "finite_top_probability": 0.060872164787724614,
+          "iid_top_probability": 0.05040514170140731,
+          "raw_hits": 93,
+          "iid_shift_pp": -1.0467023086317306,
+          "raw_shift_pp": -1.4372164787724615
+        },
+        {
+          "prompt_index": 4,
+          "top_token_id": 1030,
+          "word_interval": [
+            270246122,
+            1385762189
+          ],
+          "finite_top_probability": 0.25972632388584316,
+          "iid_top_probability": 0.29634111922851325,
+          "raw_hits": 605,
+          "iid_shift_pp": 3.6614795342670092,
+          "raw_shift_pp": 4.277367611415683
+        },
+        {
+          "prompt_index": 5,
+          "top_token_id": 47290,
+          "word_interval": [
+            2627050441,
+            3174373247
+          ],
+          "finite_top_probability": 0.12743352120742202,
+          "iid_top_probability": 0.11560273399942633,
+          "raw_hits": 240,
+          "iid_shift_pp": -1.1830787207995686,
+          "raw_shift_pp": -0.7433521207422022
+        }
+      ]
+    },
+    "matching_shift_signs": {
+      "fixed": 6,
+      "generate": 6
+    },
+    "mae_pp": {
+      "fixed": {
+        "zero_shift": 2.2080236965790383,
+        "iid_bernoulli": 0.4149769454284309
+      },
+      "generate": {
+        "zero_shift": 3.023840655696889,
+        "iid_bernoulli": 0.7498794862829987
+      }
+    },
+    "cross_window_sign_matches": {
+      "fixed": {
+        "matches": 36,
+        "comparisons": 36,
+        "exceptions": []
+      },
+      "generate": {
+        "matches": 35,
+        "comparisons": 36,
+        "exceptions": [
+          {
+            "window_index": 1,
+            "prompt_index": 0,
+            "iid_shift_pp": 0.5212990249702343,
+            "observed_shift_pp": -0.23884330578148316
+          }
+        ]
+      }
+    },
+    "p3_p5_identical_top_hits": {
+      "P3": true,
+      "P5": true
+    }
+  },
+  "interval_decisions": {
+    "method": "IID-binomial Wilson bounds minus finite top probability; Bonferroni across six prompts per source and entry.",
+    "family_alpha": 0.05,
+    "margin_pp": [
+      -3.0,
+      3.0
+    ],
+    "counts": {
+      "fixed": {
+        "inside": 10,
+        "crossing": 8,
+        "outside": 0
+      },
+      "generate": {
+        "inside": 7,
+        "crossing": 10,
+        "outside": 1
+      },
+      "both": {
+        "inside": 17,
+        "crossing": 18,
+        "outside": 1
+      }
+    },
+    "prompt_indices_by_class": {
+      "fixed": {
+        "raw": {
+          "inside": [
+            3,
+            5
+          ],
+          "crossing": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "outside": []
+        },
+        "QRNG": {
+          "inside": [
+            1,
+            2,
+            3,
+            5
+          ],
+          "crossing": [
+            0,
+            4
+          ],
+          "outside": []
+        },
+        "CSPRNG": {
+          "inside": [
+            0,
+            2,
+            3,
+            5
+          ],
+          "crossing": [
+            1,
+            4
+          ],
+          "outside": []
+        }
+      },
+      "generate": {
+        "raw": {
+          "inside": [
+            3,
+            5
+          ],
+          "crossing": [
+            0,
+            1,
+            4
+          ],
+          "outside": [
+            2
+          ]
+        },
+        "QRNG": {
+          "inside": [
+            3,
+            5
+          ],
+          "crossing": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "outside": []
+        },
+        "CSPRNG": {
+          "inside": [
+            0,
+            3,
+            5
+          ],
+          "crossing": [
+            1,
+            2,
+            4
+          ],
+          "outside": []
+        }
+      }
+    },
+    "p2_generate_raw": {
+      "hits": 1544,
+      "n": 2000,
+      "observed_probability": 0.772,
+      "finite_top_probability": 0.7016815575771034,
+      "shift_pp": 7.031844242289664,
+      "interval_pp": [
+        4.464989275077514,
+        9.41003288697676
+      ],
+      "classification": "outside"
+    }
+  },
+  "matched_task_groups": {
+    "method": "Maximum absolute empirical minus finite target CDF over token-ID cutpoints. All group words reused across prompts; unequal sample sizes.",
+    "row_task_ranges_one_based_inclusive": [
+      [
+        1,
+        4
+      ],
+      [
+        5,
+        8
+      ],
+      [
+        9,
+        12
+      ],
+      [
+        13,
+        16
+      ],
+      [
+        17,
+        20
+      ]
+    ],
+    "column_prompt_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "words_per_group": {
+      "raw": 4375,
+      "QRNG": 2760
+    },
+    "p5_original_windows": {
+      "raw": {
+        "word_range": [
+          10000,
+          12000
+        ],
+        "tasks_one_based_inclusive": [
+          10,
+          11
+        ]
+      },
+      "QRNG": {
+        "word_range": [
+          10000,
+          12000
+        ],
+        "tasks_one_based_inclusive": [
+          15,
+          18
+        ]
+      }
+    },
+    "by_entry": {
+      "fixed": {
+        "cdf_max_error": {
+          "raw": [
+            [
+              0.06463847901794528,
+              0.033021557126247436,
+              0.022710488599911316,
+              0.06943837392106655,
+              0.06982047742972419,
+              0.06841197468649063
+            ],
+            [
+              0.06852419330365955,
+              0.043535842840533134,
+              0.026596202885625586,
+              0.07162664963358212,
+              0.07027762028686702,
+              0.06947778377735192
+            ],
+            [
+              0.06568111068883109,
+              0.04307869998339031,
+              0.02636763145705423,
+              0.0721728936929788,
+              0.06961952314781295,
+              0.0713834032579192
+            ],
+            [
+              0.07025253926025965,
+              0.031192985697676034,
+              0.019510488599911335,
+              0.07357274312376971,
+              0.06912172768541747,
+              0.07249971587354587
+            ],
+            [
+              0.06532678995792357,
+              0.03347869998339026,
+              0.023396202885625605,
+              0.07171575083583592,
+              0.07045384717950864,
+              0.07069768897220491
+            ]
+          ],
+          "QRNG": [
+            [
+              0.01436330127070884,
+              0.003596298327075642,
+              0.0014808157479148099,
+              0.01089502790996777,
+              0.015216681491448614,
+              0.011079543202008685
+            ],
+            [
+              0.01788836366267521,
+              0.006910948049736021,
+              0.001055416136143239,
+              0.021327950681924168,
+              0.020536335407877693,
+              0.021224079576685373
+            ],
+            [
+              0.00980246581029201,
+              0.0014223852835973938,
+              0.005403242223099736,
+              0.014333029152771487,
+              0.009332502883035665,
+              0.01309173287877785
+            ],
+            [
+              0.02471590939895718,
+              0.006910948049736021,
+              0.006553279516030686,
+              0.02622198938135656,
+              0.025843222919122666,
+              0.02558524443336052
+            ],
+            [
+              0.011878293499593517,
+              0.013795006020750455,
+              0.007277917197190065,
+              0.016713033563227953,
+              0.01575698709736273,
+              0.016874435789667186
+            ]
+          ]
+        },
+        "raw_larger": 30,
+        "comparisons": 30
+      },
+      "generate": {
+        "cdf_max_error": {
+          "raw": [
+            [
+              0.0672605103042509,
+              0.05269249643885665,
+              0.060832728137182324,
+              0.06946252973516076,
+              0.06930263190588781,
+              0.06841096443432781
+            ],
+            [
+              0.07050864134601187,
+              0.05286946205906573,
+              0.06700415670861093,
+              0.07170506326907444,
+              0.07163051011024846,
+              0.06947663033434326
+            ],
+            [
+              0.06977479601853659,
+              0.06114963929599948,
+              0.06151844242289661,
+              0.07207903411670458,
+              0.07161468076663358,
+              0.07138239300575638
+            ],
+            [
+              0.07274622458996516,
+              0.06046392501028519,
+              0.05900415670861092,
+              0.07324303918810826,
+              0.07265708221122624,
+              0.07249882902162419
+            ],
+            [
+              0.07091765316139376,
+              0.06183535358171377,
+              0.06174701385146808,
+              0.07158088841326532,
+              0.07141230030033208,
+              0.0706966787200421
+            ]
+          ],
+          "QRNG": [
+            [
+              0.01280493979355779,
+              0.0074138214906164235,
+              0.014000398156813532,
+              0.010785546431830828,
+              0.015220524960507964,
+              0.011080213987093052
+            ],
+            [
+              0.01773066668825196,
+              0.00780356981373137,
+              0.01689894888145116,
+              0.02133393579878018,
+              0.02049735460119939,
+              0.021225233019694034
+            ],
+            [
+              0.008949660102877233,
+              0.003711994612535463,
+              0.005623406276403786,
+              0.014285772215520992,
+              0.012446268332744204,
+              0.013091081418636907
+            ],
+            [
+              0.02242212616366107,
+              0.02552976351960201,
+              0.013535833727244428,
+              0.0263377972480342,
+              0.025851564607380473,
+              0.02558428982772154
+            ],
+            [
+              0.01163584485083169,
+              0.01504994662532555,
+              0.007782390825045504,
+              0.016686880295637307,
+              0.016775772506641085,
+              0.016875387135677156
+            ]
+          ]
+        },
+        "raw_larger": 30,
+        "comparisons": 30
+      }
+    }
+  },
+  "paired_latency": {
+    "estimand": "Arithmetic mean of whole-request QRNG/CSPRNG seconds ratios paired by (prompt, repeat).",
+    "blocks": 24,
+    "pairs_per_prompt": 4,
+    "mean_paired_latency_ratio": 1.0033315343210785,
+    "bootstrap_replicates": 10000,
+    "seed": 20261115,
+    "pooled_ci95": [
+      0.9960377728337366,
+      1.0112087391160482
+    ],
+    "within_prompt_ci95": [
+      0.9968135646588608,
+      1.0106264558108664
+    ],
+    "bootstrap": "Percentile intervals. Pooled: resample 24 blocks. Stratified: resample four blocks within each of six fixed prompts."
+  },
+  "formal_generation": {
+    "requests": 72,
+    "output_tokens": 1728,
+    "length_counts": {
+      "24": 72
+    },
+    "eos_ids": [
+      151645,
+      151643
+    ],
+    "eos_count": 0
+  },
+  "formal_first_words": {
+    "formal_external_requests": 48,
+    "changed_fixed_vs_generate": [
+      2,
+      3,
+      3,
+      0,
+      8,
+      0
+    ],
+    "changed_fixed_vs_penalty_one": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "p4_first_words": [
+      {
+        "path": "QRNG",
+        "repeat": 0,
+        "word": 567204666,
+        "midpoint": 0.13206262758467346,
+        "token_by_entry": {
+          "fixed": 572,
+          "generate": 1030,
+          "penalty_one": 572
+        }
+      },
+      {
+        "path": "CSPRNG",
+        "repeat": 0,
+        "word": 717280678,
+        "midpoint": 0.16700492205563933,
+        "token_by_entry": {
+          "fixed": 572,
+          "generate": 1030,
+          "penalty_one": 572
+        }
+      },
+      {
+        "path": "QRNG",
+        "repeat": 1,
+        "word": 526338416,
+        "midpoint": 0.12254771229345351,
+        "token_by_entry": {
+          "fixed": 572,
+          "generate": 1030,
+          "penalty_one": 572
+        }
+      },
+      {
+        "path": "CSPRNG",
+        "repeat": 1,
+        "word": 4120848277,
+        "midpoint": 0.959459756850265,
+        "token_by_entry": {
+          "fixed": 22313,
+          "generate": 38341,
+          "penalty_one": 22313
+        }
+      },
+      {
+        "path": "CSPRNG",
+        "repeat": 2,
+        "word": 1638213133,
+        "midpoint": 0.38142621831502765,
+        "token_by_entry": {
+          "fixed": 1030,
+          "generate": 1521,
+          "penalty_one": 1030
+        }
+      },
+      {
+        "path": "QRNG",
+        "repeat": 2,
+        "word": 1757300044,
+        "midpoint": 0.40915330045390874,
+        "token_by_entry": {
+          "fixed": 1030,
+          "generate": 2167,
+          "penalty_one": 1030
+        }
+      },
+      {
+        "path": "CSPRNG",
+        "repeat": 3,
+        "word": 2255900572,
+        "midpoint": 0.525242782314308,
+        "token_by_entry": {
+          "fixed": 1521,
+          "generate": 5710,
+          "penalty_one": 1521
+        }
+      },
+      {
+        "path": "QRNG",
+        "repeat": 3,
+        "word": 1548314313,
+        "midpoint": 0.3604950181907043,
+        "token_by_entry": {
+          "fixed": 1030,
+          "generate": 1483,
+          "penalty_one": 1030
+        }
+      }
+    ]
+  },
+  "uniform_word_flip_rates": {
+    "method": "Exact count over all 2**32 uint32 words via 1 - sum_t |I_t cap J_t| / 2**32, cross-checked by merged-endpoint sweep.",
+    "comparisons": {
+      "fixed_vs_generate": {
+        "by_prompt": [
+          {
+            "prompt_index": 0,
+            "disagree_words": 856078697,
+            "flip_rate": 0.19932135404087603,
+            "flip_rate_pct": 19.932135404087603
+          },
+          {
+            "prompt_index": 1,
+            "disagree_words": 2117079866,
+            "flip_rate": 0.49292106786742806,
+            "flip_rate_pct": 49.292106786742806
+          },
+          {
+            "prompt_index": 2,
+            "disagree_words": 1207518468,
+            "flip_rate": 0.2811473021283746,
+            "flip_rate_pct": 28.114730212837458
+          },
+          {
+            "prompt_index": 3,
+            "disagree_words": 136346680,
+            "flip_rate": 0.03174568526446819,
+            "flip_rate_pct": 3.1745685264468193
+          },
+          {
+            "prompt_index": 4,
+            "disagree_words": 3421556890,
+            "flip_rate": 0.7966432929970324,
+            "flip_rate_pct": 79.66432929970324
+          },
+          {
+            "prompt_index": 5,
+            "disagree_words": 758792,
+            "flip_rate": 0.00017667002975940704,
+            "flip_rate_pct": 0.017667002975940704
+          }
+        ],
+        "equal_weight_mean_flip_rate": 0.30032589538798976,
+        "equal_weight_mean_flip_rate_pct": 30.032589538798977
+      },
+      "fixed_vs_penalty_one": {
+        "by_prompt": [
+          {
+            "prompt_index": 0,
+            "disagree_words": 106208,
+            "flip_rate": 2.4728477001190186e-05,
+            "flip_rate_pct": 0.0024728477001190186
+          },
+          {
+            "prompt_index": 1,
+            "disagree_words": 4243,
+            "flip_rate": 9.879004210233688e-07,
+            "flip_rate_pct": 9.879004210233688e-05
+          },
+          {
+            "prompt_index": 2,
+            "disagree_words": 1008,
+            "flip_rate": 2.3469328880310059e-07,
+            "flip_rate_pct": 2.346932888031006e-05
+          },
+          {
+            "prompt_index": 3,
+            "disagree_words": 166355,
+            "flip_rate": 3.873254172503948e-05,
+            "flip_rate_pct": 0.003873254172503948
+          },
+          {
+            "prompt_index": 4,
+            "disagree_words": 140516,
+            "flip_rate": 3.2716430723667145e-05,
+            "flip_rate_pct": 0.0032716430723667145
+          },
+          {
+            "prompt_index": 5,
+            "disagree_words": 758792,
+            "flip_rate": 0.00017667002975940704,
+            "flip_rate_pct": 0.017667002975940704
+          }
+        ],
+        "equal_weight_mean_flip_rate": 4.567834548652172e-05,
+        "equal_weight_mean_flip_rate_pct": 0.004567834548652172
+      }
+    },
+    "fidelity_draws_fixed_vs_penalty_one": {
+      "total_draws": 36000,
+      "disagreement_count": 2,
+      "disagreements": [
+        {
+          "source": "raw",
+          "prompt_index": 5,
+          "ledger_index": 10455,
+          "word": 647938427,
+          "fixed_token_id": 5748,
+          "generate_token_id": 5534,
+          "penalty_one_token_id": 5534
+        },
+        {
+          "source": "CSPRNG",
+          "prompt_index": 4,
+          "ledger_index": 9587,
+          "word": 2776793304,
+          "fixed_token_id": 6439,
+          "generate_token_id": 8910,
+          "penalty_one_token_id": 6094
+        }
+      ]
+    }
+  },
+  "stratified_raw_diagnostics": {
+    "p1_generate_all_12000_raw": {
+      "words": 12000,
+      "hits": 6710,
+      "hit_rate_pct": 55.91666666666667,
+      "iid_model_rate_pct": 55.901746697148944,
+      "position_18": {
+        "position": 18,
+        "hits": 281,
+        "n": 343,
+        "rate_pct": 81.92419825072886
+      },
+      "position_21": {
+        "position": 21,
+        "hits": 184,
+        "n": 343,
+        "rate_pct": 53.64431486880466
+      },
+      "min_position": {
+        "position": 2,
+        "hits": 168,
+        "n": 343,
+        "rate_pct": 48.97959183673469
+      },
+      "max_position": {
+        "position": 18,
+        "hits": 281,
+        "n": 343,
+        "rate_pct": 81.92419825072886
+      }
+    },
+    "p2_generate_full_batch_21875_raw": {
+      "words": 21875,
+      "words_per_start_position": 625,
+      "min_start_position": {
+        "position": 30,
+        "hits": 434,
+        "n": 625,
+        "rate_pct": 69.44
+      },
+      "max_start_position": {
+        "position": 18,
+        "hits": 558,
+        "n": 625,
+        "rate_pct": 89.28
+      },
+      "adjacent_four_task_groups": [
+        {
+          "tasks_one_based_inclusive": [
+            1,
+            4
+          ],
+          "hits": 3336,
+          "n": 4375,
+          "shift_pp": 6.083272813718232
+        },
+        {
+          "tasks_one_based_inclusive": [
+            5,
+            8
+          ],
+          "hits": 3363,
+          "n": 4375,
+          "shift_pp": 6.7004156708610925
+        },
+        {
+          "tasks_one_based_inclusive": [
+            9,
+            12
+          ],
+          "hits": 3339,
+          "n": 4375,
+          "shift_pp": 6.151844242289661
+        },
+        {
+          "tasks_one_based_inclusive": [
+            13,
+            16
+          ],
+          "hits": 3328,
+          "n": 4375,
+          "shift_pp": 5.900415670861092
+        },
+        {
+          "tasks_one_based_inclusive": [
+            17,
+            20
+          ],
+          "hits": 3340,
+          "n": 4375,
+          "shift_pp": 6.1747013851468076
+        }
+      ],
+      "group_shift_range_pp": [
+        5.900415670861092,
+        6.7004156708610925
+      ]
+    }
+  }
+}

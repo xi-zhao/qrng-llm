@@ -1,0 +1,5 @@
+direction,width,conditions,large_shift,reject_P,not_reject_M0,not_reject_fraction
+fitA_testB,16,530,393,393,527,0.9943396226415094
+fitA_testB,32,530,350,350,528,0.9962264150943396
+fitB_testA,16,530,392,392,469,0.8849056603773585
+fitB_testA,32,530,348,348,525,0.9905660377358491

@@ -1,0 +1,11 @@
+{
+  "raw_read_seconds": 0.017465459008235484,
+  "extraction_seconds": 0.026688917016144842,
+  "pool_load_seconds": 0.001611457992112264,
+  "convolution_rounding_error": 9.094947017729282e-13,
+  "matches_archived_output": true,
+  "raw_bits": 700000,
+  "extracted_bits": 441600,
+  "model_load_seconds": 1.645463208988076,
+  "encoding_seconds": 0.0011747920070774853
+}

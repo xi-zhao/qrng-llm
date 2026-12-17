@@ -1,0 +1,14 @@
+\begin{tabular}{@{}lrrrrrrrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Support $K$} & \multicolumn{3}{c}{Same-word flips} & \multicolumn{3}{c}{Fixed-forward max $|\Delta\widehat{G}|$} & \multicolumn{3}{c}{Generate step 1 max $|\Delta\widehat{G}|$} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-6}\cmidrule(lr){7-9}\cmidrule(l){10-12}
+Prompt & Fix. & Gen. & Req. & $r{=}1.1$ & $r{=}1.0$ (ppm) & raw & QRNG & CSPRNG & raw & QRNG & CSPRNG \\
+\midrule
+P0 & 25 & 25 & 2/8 & 19.93\% & 24.7 & 0.0779 & 0.0141 & 0.0162 & 0.0813 & 0.0138 & 0.0198 \\
+P1 & 2 & 4 & 3/8 & 49.29\% & 1.0 & 0.0269 & 0.0029 & 0.0096 & 0.0379 & 0.0074 & 0.0074 \\
+P2 & 2 & 4 & 3/8 & 28.11\% & 0.2 & 0.0259 & 0.0026 & 0.0014 & 0.0703 & 0.0027 & 0.0082 \\
+P3 & 540 & 539 & 0/8 & 3.17\% & 38.7 & 0.0793 & 0.0270 & 0.0187 & 0.0793 & 0.0270 & 0.0191 \\
+P4 & 57 & 75 & 8/8 & 79.66\% & 32.7 & 0.0671 & 0.0214 & 0.0176 & 0.0718 & 0.0238 & 0.0267 \\
+P5 & 341 & 341 & 0/8 & 0.018\% & 176.7 & 0.0679 & 0.0193 & 0.0186 & 0.0679 & 0.0193 & 0.0186 \\
+\bottomrule
+\end{tabular}

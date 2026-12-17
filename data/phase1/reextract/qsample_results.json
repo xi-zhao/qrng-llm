@@ -1,0 +1,104 @@
+{
+ "prompt": "Once upon a time, there was a little",
+ "temp": 1.0,
+ "top_p": 0.9,
+ "bits_per_uniform": 16,
+ "qrng_pool_uniforms": 27600,
+ "experiment_A": {
+  "QRNG": {
+   "support": 5,
+   "draws": 15000,
+   "chi2_gof_p": 0.7222316970859184,
+   "ks_uniform_p": 0.8246668904778334,
+   "tv_distance": 0.002778906884799927,
+   "u_mean": 0.4999890696207682,
+   "u_std": 0.2882676631665085
+  },
+  "MT19937": {
+   "support": 5,
+   "draws": 15000,
+   "chi2_gof_p": 0.944397571657322,
+   "ks_uniform_p": 0.11323938554731583,
+   "tv_distance": 0.0014068162820699733,
+   "u_mean": 0.49695010681152346,
+   "u_std": 0.29083000778533313
+  },
+  "CSPRNG": {
+   "support": 5,
+   "draws": 15000,
+   "chi2_gof_p": 0.9970233751205523,
+   "ks_uniform_p": 0.6936722554925274,
+   "tv_distance": 0.0006398225308950015,
+   "u_mean": 0.49870537109375,
+   "u_std": 0.28867441364913077
+  }
+ },
+ "experiment_A_meta": {
+  "support_tokens": [
+   " b",
+   " girl",
+   " boy",
+   " bird",
+   " dog"
+  ],
+  "target_probs": [
+   0.01654803365411359,
+   0.6993857231668699,
+   0.23495442644853337,
+   0.029870695761581325,
+   0.019241120968901734
+  ]
+ },
+ "experiment_B": {
+  "QRNG": {
+   "n_cont": 500,
+   "n_new": 20,
+   "distinct_1": 0.0606,
+   "distinct_2": 0.16642105263157894,
+   "distinct_3": 0.25255555555555553,
+   "unique_frac": 0.836,
+   "tokens_generated": 10000,
+   "u_used": 25000,
+   "sample_texts": [
+    " girl named Lily. She loved to play with her dolls and toys. One day,",
+    " boy named Timmy. Timmy loved to explore and find new things to play with. One day",
+    " girl named Lily. She loved to eat fruit, especially apples. One day, her mom"
+   ]
+  },
+  "MT19937": {
+   "n_cont": 500,
+   "n_new": 20,
+   "distinct_1": 0.0582,
+   "distinct_2": 0.16231578947368422,
+   "distinct_3": 0.249,
+   "unique_frac": 0.828,
+   "tokens_generated": 10000,
+   "u_used": 10000,
+   "sample_texts": [
+    " dog named Spot. Spot had a bossy friend, a kind girl named Sue.",
+    " girl named Lily. She loved to eat candy, but her mommy told her that too",
+    " girl named Lily. She loved going on adventures in the desert with her parents. One day"
+   ]
+  },
+  "CSPRNG": {
+   "n_cont": 500,
+   "n_new": 20,
+   "distinct_1": 0.0595,
+   "distinct_2": 0.15936842105263158,
+   "distinct_3": 0.24177777777777779,
+   "unique_frac": 0.806,
+   "tokens_generated": 10000,
+   "u_used": 10000,
+   "sample_texts": [
+    " girl named Lily. She loved to draw with her colorful markers and make beautiful pictures. One",
+    " bunny named Benny. Benny was very shy and didn't like to talk",
+    " girl named Lily. She loved to play outside with her friends. One day, Lily and"
+   ]
+  }
+ },
+ "token_freq_corr": {
+  "QRNG~MT19937": 0.9973856066520681,
+  "QRNG~CSPRNG": 0.997687201442431,
+  "MT19937~CSPRNG": 0.9982847917488599
+ }
+}
